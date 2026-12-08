@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Container from "@/components/Container";
 import Reveal from "@/components/Reveal";
 import FinalCta from "@/components/FinalCta";
+import ParallaxImage from "@/components/ParallaxImage";
+import { images } from "@/lib/images";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -27,17 +29,15 @@ export default function AboutPage() {
       </section>
 
       <section className="bg-paper">
-        <Container className="py-24 grid gap-16 lg:grid-cols-2">
+        <Container className="py-20 grid gap-16 lg:grid-cols-2">
           <Reveal>
             <h2 className="font-display font-bold text-3xl text-navy">
               Our teaching philosophy
             </h2>
             <p className="mt-5 text-base leading-relaxed text-navy/65">
-              Every learner arrives with a different starting point &mdash;
-              some have never touched a wheel, others are rebuilding
-              confidence after years away from driving. Lessons are shaped
-              around the person in the seat, not a fixed syllabus everyone is
-              pushed through at the same pace.
+              Every learner starts somewhere different. Lessons follow the
+              person in the seat, not a fixed syllabus everyone moves
+              through at the same pace.
             </p>
           </Reveal>
           <Reveal delay={0.08}>
@@ -45,30 +45,39 @@ export default function AboutPage() {
               Commitment to confidence
             </h2>
             <p className="mt-5 text-base leading-relaxed text-navy/65">
-              A licence is the outcome, but confidence behind the wheel is
-              the actual goal. That means slowing down for nervous drivers,
-              being honest about what still needs work, and never rushing
-              someone past a skill they haven&rsquo;t actually got yet.
+              A licence is the outcome. Confidence behind the wheel is the
+              actual goal &mdash; never rushed past a skill you haven&rsquo;t
+              really got yet.
             </p>
           </Reveal>
         </Container>
       </section>
 
       <section className="bg-navy-deep">
-        <Container className="py-24">
-          <Reveal className="max-w-2xl">
+        <Container className="py-20 grid gap-12 lg:grid-cols-2 lg:items-center">
+          <Reveal>
             <h2 className="font-display font-bold text-3xl md:text-4xl text-paper">
               Part of the local community.
             </h2>
             <p className="mt-5 text-base leading-relaxed text-paper/65">
-              Based at 27 Annett Street in Emu Plains, lessons run across
-              streets and roads that are actually familiar &mdash; Emu
-              Plains, Penrith and the Lower Mountains &mdash; not a generic
-              test route memorised from a manual.
+              Based at 27 Annett Street in Emu Plains &mdash; lessons run on
+              streets that are actually familiar, not a test route memorised
+              from a manual.
             </p>
           </Reveal>
+          <Reveal delay={0.08} className="h-72 md:h-96 rounded-3xl overflow-hidden">
+            <ParallaxImage
+              src={images.forestDrivePOV.src}
+              alt={images.forestDrivePOV.alt}
+              className="h-full w-full"
+              strength={30}
+              sizes="(min-width: 1024px) 50vw, 100vw"
+            />
+          </Reveal>
+        </Container>
 
-          <div className="mt-14 border-t border-line-on-dark pt-10">
+        <Container className="pb-20">
+          <div className="border-t border-line-on-dark pt-10">
             <p className="text-sm uppercase tracking-wide text-metal font-semibold mb-4">
               Instructor &amp; vehicle photography
             </p>

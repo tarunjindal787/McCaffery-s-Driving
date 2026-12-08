@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Check } from "lucide-react";
 import Container from "@/components/Container";
 import Reveal from "@/components/Reveal";
 import { Button } from "@/components/Button";
@@ -70,7 +71,7 @@ export default function PricingPage() {
               <ul className="mt-6 space-y-3 border-t border-line-on-dark pt-6">
                 {p.included.map((item) => (
                   <li key={item} className="flex gap-3 text-sm text-paper/75">
-                    <span className="mt-1 h-1.5 w-1.5 flex-none rounded-full bg-lime" />
+                    <Check size={16} strokeWidth={2.5} className="mt-0.5 flex-none text-lime" />
                     {item}
                   </li>
                 ))}

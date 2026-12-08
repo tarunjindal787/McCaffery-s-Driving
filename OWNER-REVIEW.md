@@ -22,12 +22,17 @@ or a decision that needs the owner's confirmation, before this goes live.
   student testimonials (with permission to publish).
 - **About page story** (`/about`): the owner's own story of how/why the
   school started is left as an explicit placeholder — it was not invented.
-- **Instructor & vehicle photography**: no real photos were supplied, so the
-  hero, About page, and lesson pages use a 3D/illustrated visual language
-  instead of photography. A placeholder box on the About page flags where
-  real instructor/vehicle photos should go. The brief's reference to
-  "cinematic automotive photography" is intentionally not faked — once real
-  photography exists, sections can be upgraded to include it.
+- **Instructor & vehicle photography**: no real photos of McCaffery's own
+  instructors, students, or vehicle were supplied. The site uses verified,
+  genuine, royalty-free stock photography (Unsplash License — free to use,
+  no attribution legally required) for atmosphere and storytelling instead —
+  including real photos of the actual Blue Mountains (Three Sisters,
+  Katoomba) for the Lower Mountains service area, and generic road/driving
+  photography elsewhere (see `src/lib/images.ts` for the full list and
+  photographer credits). None of it is presented as a photo of McCaffery's
+  own people or vehicle. A placeholder box on the About page flags where
+  real instructor/vehicle photos should go once supplied — swap the stock
+  photography for real photography as it becomes available.
 - **Lesson durations and exact package inclusions**: not specified anywhere;
   the Pricing page says these are "confirmed when you enquire."
 - **Pickup policy**: the Service Areas and FAQ copy avoids promising a
@@ -53,6 +58,17 @@ or a decision that needs the owner's confirmation, before this goes live.
   blockers, strict corporate networks), there's a visible "Open in Google
   Maps" fallback link over it — no action needed unless a different map
   provider is preferred.
+
+- **Privacy Policy and Terms & Conditions** (`/privacy-policy`,
+  `/terms-and-conditions`): generic, reasonable template text — explicitly
+  labeled as templates needing review by a qualified professional before
+  being relied on. The Terms page has two placeholders (cancellation policy,
+  payment method/timing) that need the business's actual policy filled in.
+- **Site domain**: SEO metadata (Open Graph, sitemap, robots.txt) currently
+  points at a placeholder domain (`mccafferysdrivingschool.com.au`) since no
+  real domain was confirmed. Set the `NEXT_PUBLIC_SITE_URL` environment
+  variable to the real domain once one is registered, or update
+  `src/lib/structuredData.ts` directly.
 
 ## Signature feature notes
 

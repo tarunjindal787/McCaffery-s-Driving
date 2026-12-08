@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Plus } from "lucide-react";
 import { type Faq } from "@/lib/business";
 
 export default function FaqAccordion({
@@ -31,18 +32,12 @@ export default function FaqAccordion({
               <span className={`font-display font-semibold text-lg ${heading}`}>
                 {item.question}
               </span>
-              <svg
-                viewBox="0 0 20 20"
+              <Plus
+                size={18}
+                strokeWidth={2.25}
                 aria-hidden="true"
-                className={`h-4 w-4 flex-none text-lime transition-transform duration-200 ${open ? "rotate-45" : ""}`}
-              >
-                <path
-                  d="M10 2.5 V17.5 M2.5 10 H17.5"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
-              </svg>
+                className={`flex-none text-lime transition-transform duration-200 ${open ? "rotate-45" : ""}`}
+              />
             </button>
             {open ? (
               <p className={`pb-6 max-w-2xl text-sm leading-relaxed ${body}`}>

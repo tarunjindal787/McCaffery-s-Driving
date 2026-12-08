@@ -3,6 +3,7 @@ import TrustStrip from "@/components/home/TrustStrip";
 import DriveReadyTeaser from "@/components/home/DriveReadyTeaser";
 import LessonsOverview from "@/components/home/LessonsOverview";
 import WhyUs from "@/components/home/WhyUs";
+import ImageDivider from "@/components/home/ImageDivider";
 import LearningJourney from "@/components/home/LearningJourney";
 import ServiceAreaTeaser from "@/components/home/ServiceAreaTeaser";
 import Testimonials from "@/components/home/Testimonials";
@@ -17,6 +18,7 @@ export default function Home() {
       <DriveReadyTeaser />
       <LessonsOverview />
       <WhyUs />
+      <ImageDivider />
       <LearningJourney />
       <ServiceAreaTeaser />
       <Testimonials />

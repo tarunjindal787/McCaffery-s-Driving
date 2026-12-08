@@ -18,12 +18,18 @@ export const business = {
 } as const;
 
 export const nav = [
+  { href: "/", label: "Home" },
   { href: "/driving-lessons", label: "Driving Lessons" },
   { href: "/drive-ready", label: "Drive Ready" },
-  { href: "/pricing", label: "Pricing" },
-  { href: "/service-areas", label: "Service Areas" },
   { href: "/about", label: "About" },
+  { href: "/service-areas", label: "Service Areas" },
+  { href: "/pricing", label: "Pricing" },
   { href: "/contact", label: "Contact" },
+] as const;
+
+export const legalNav = [
+  { href: "/privacy-policy", label: "Privacy Policy" },
+  { href: "/terms-and-conditions", label: "Terms and Conditions" },
 ] as const;
 
 export type LessonService = {

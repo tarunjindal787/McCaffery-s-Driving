@@ -3,6 +3,7 @@ import { Unbounded, Inter } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MobileCtaBar from "@/components/MobileCtaBar";
+import { localBusinessJsonLd, siteUrl } from "@/lib/structuredData";
 import "./globals.css";
 
 const display = Unbounded({
@@ -16,13 +17,38 @@ const body = Inter({
   subsets: ["latin"],
 });
 
+const title =
+  "McCaffery's Driving School — Driving Lessons in Emu Plains & Penrith";
+const description =
+  "Learn with confidence. McCaffery's Driving School delivers real-world driving lessons across Emu Plains, Penrith and the Lower Mountains, NSW.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
-    default: "McCaffery's Driving School — Emu Plains, Penrith & Lower Mountains",
+    default: title,
     template: "%s | McCaffery's Driving School",
   },
-  description:
-    "Learn with confidence. McCaffery's Driving School delivers real-world driving lessons across Emu Plains, Penrith and the Lower Mountains, NSW.",
+  description,
+  keywords: [
+    "driving lessons Emu Plains",
+    "driving school Penrith",
+    "driving instructor Lower Mountains NSW",
+    "learner driver lessons NSW",
+    "P plate test preparation Penrith",
+  ],
+  openGraph: {
+    title,
+    description,
+    url: siteUrl,
+    siteName: "McCaffery's Driving School",
+    locale: "en_AU",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title,
+    description,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -32,6 +58,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${display.variable} ${body.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-navy text-paper pb-20 lg:pb-0">
+        <script
+          type="application/ld+json"
+          // eslint-disable-next-line react/no-danger
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd()) }}
+        />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

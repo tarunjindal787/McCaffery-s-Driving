@@ -1,27 +1,41 @@
 import Container from "@/components/Container";
 import { Button } from "@/components/Button";
 import HeroSceneClient from "@/components/three/HeroSceneClient";
+import HeroStatic from "@/components/three/HeroStatic";
+import ParallaxImage from "@/components/ParallaxImage";
+import AnimatedHeadline from "@/components/AnimatedHeadline";
+import { images } from "@/lib/images";
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden bg-navy-deep">
+    <section className="relative overflow-hidden bg-navy-deep min-h-[600px]">
+      <ParallaxImage
+        src={images.gumTreeDirtRoad.src}
+        alt={images.gumTreeDirtRoad.alt}
+        className="absolute inset-0"
+        priority
+        strength={40}
+      />
       <div
-        className="pointer-events-none absolute inset-0 opacity-70"
+        className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 70% 60% at 15% 10%, rgba(198,255,61,0.08), transparent 60%), radial-gradient(ellipse 60% 50% at 90% 80%, rgba(21,23,28,0.9), transparent 60%)",
+            "linear-gradient(180deg, rgba(7,11,20,0.88) 0%, rgba(7,11,20,0.82) 45%, rgba(7,11,20,0.95) 100%), radial-gradient(ellipse 70% 60% at 15% 10%, rgba(198,255,61,0.1), transparent 60%)",
         }}
       />
 
       <Container className="relative grid gap-10 pt-12 pb-20 md:pt-16 md:pb-28 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:pt-20">
         <div className="relative z-10">
-          <h1 className="font-display font-extrabold text-[clamp(2.25rem,6vw,5rem)] leading-[0.98] text-paper max-w-2xl">
-            Your journey to
-            <br />
-            confident driving
-            <br />
-            <span className="text-lime">starts here.</span>
-          </h1>
+          <AnimatedHeadline
+            className="font-display font-extrabold text-[clamp(2.25rem,6vw,5rem)] leading-[0.98] text-paper max-w-2xl"
+            lines={[
+              "Your journey to",
+              "confident driving",
+              <span key="accent" className="text-lime">
+                starts here.
+              </span>,
+            ]}
+          />
 
           <p className="mt-6 max-w-md text-base md:text-lg leading-relaxed text-paper/70">
             Learn with confidence. Build real-world driving skills. Get ready
@@ -52,7 +66,15 @@ export default function Hero() {
 
         <div className="relative h-[42vh] md:h-[50vh] lg:h-[70vh] lg:-mr-10">
           <div className="absolute inset-0 lg:inset-y-0 lg:-right-6 lg:left-8">
-            <HeroSceneClient />
+            {/* Server-rendered immediately so there's never a blank gap
+                while the client-only 3D canvas's JS loads; HeroSceneClient
+                mounts on top and visually replaces it once ready. */}
+            <div className="absolute inset-0">
+              <HeroStatic />
+            </div>
+            <div className="absolute inset-0">
+              <HeroSceneClient />
+            </div>
           </div>
         </div>
       </Container>

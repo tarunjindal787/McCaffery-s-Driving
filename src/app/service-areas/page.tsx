@@ -3,6 +3,8 @@ import Container from "@/components/Container";
 import Reveal from "@/components/Reveal";
 import { Button } from "@/components/Button";
 import FinalCta from "@/components/FinalCta";
+import ParallaxImage from "@/components/ParallaxImage";
+import { images } from "@/lib/images";
 
 export const metadata: Metadata = {
   title: "Service Areas",
@@ -17,6 +19,7 @@ const areas = [
     x: 90,
     y: 210,
     copy: "Home base — 27 Annett Street. Expect lessons to start and often finish close to here, with the quieter residential streets used early on before moving into busier Penrith roads.",
+    image: images.gumTreeDirtRoad,
   },
   {
     id: "penrith",
@@ -24,6 +27,7 @@ const areas = [
     x: 230,
     y: 120,
     copy: "The busiest part of the service area — multi-lane roads, roundabouts and the CBD grid make it a solid testing ground once the basics are solid.",
+    image: images.treeLinedRoad,
   },
   {
     id: "lower-mountains",
@@ -31,6 +35,7 @@ const areas = [
     x: 330,
     y: 50,
     copy: "Hillier roads and tighter bends for learners ready to build on flat-road confidence, including the kind of elevation changes a licence test can include.",
+    image: images.blueMountainsLookout,
   },
 ];
 
@@ -105,23 +110,38 @@ export default function ServiceAreasPage() {
           className={i % 2 === 0 ? "bg-paper" : "bg-navy-deep"}
         >
           <Container className="py-20">
-            <Reveal className="max-w-2xl">
-              <h2
-                className={`font-display font-bold text-3xl md:text-4xl ${i % 2 === 0 ? "text-navy" : "text-paper"}`}
-              >
-                {a.name}
-              </h2>
-              <p
-                className={`mt-5 text-base leading-relaxed ${i % 2 === 0 ? "text-navy/65" : "text-paper/65"}`}
-              >
-                {a.copy}
-              </p>
-              <div className="mt-7">
-                <Button href="/book-a-lesson" variant={i % 2 === 0 ? "ghost-dark" : "primary"}>
-                  Book a lesson in {a.name}
-                </Button>
-              </div>
-            </Reveal>
+            <div
+              className={`grid gap-10 lg:grid-cols-2 lg:items-center ${
+                i % 2 === 1 ? "lg:[&>*:first-child]:order-2" : ""
+              }`}
+            >
+              <Reveal>
+                <h2
+                  className={`font-display font-bold text-3xl md:text-4xl ${i % 2 === 0 ? "text-navy" : "text-paper"}`}
+                >
+                  {a.name}
+                </h2>
+                <p
+                  className={`mt-5 text-base leading-relaxed ${i % 2 === 0 ? "text-navy/65" : "text-paper/65"}`}
+                >
+                  {a.copy}
+                </p>
+                <div className="mt-7">
+                  <Button href="/book-a-lesson" variant={i % 2 === 0 ? "ghost-dark" : "primary"}>
+                    Book a lesson in {a.name}
+                  </Button>
+                </div>
+              </Reveal>
+              <Reveal delay={0.08} className="h-64 md:h-80 rounded-3xl overflow-hidden">
+                <ParallaxImage
+                  src={a.image.src}
+                  alt={a.image.alt}
+                  className="h-full w-full"
+                  strength={30}
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                />
+              </Reveal>
+            </div>
           </Container>
         </section>
       ))}

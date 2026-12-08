@@ -44,6 +44,7 @@ next-env.d.ts
 # (design.json and .impeccable/surfaces/ ARE committed — see DESIGN.md)
 .impeccable/review/
 .impeccable/review-*/
+.impeccable/audit/
 .impeccable/mocks/
 .impeccable/briefs/
 

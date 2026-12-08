@@ -1,5 +1,14 @@
 import Link from "next/link";
-import { business, nav } from "@/lib/business";
+import { Phone, MapPin, ArrowRight } from "lucide-react";
+import { business, nav, legalNav } from "@/lib/business";
+
+function FacebookMark() {
+  return (
+    <svg viewBox="0 0 24 24" width={15} height={15} fill="currentColor" aria-hidden="true">
+      <path d="M13.5 21v-8.1h2.7l.4-3.2h-3.1V7.6c0-.9.3-1.6 1.6-1.6h1.7V3.1C16.5 3 15.5 3 14.4 3c-2.4 0-4 1.4-4 4.1v2.6H7.7v3.2h2.7V21h3.1Z" />
+    </svg>
+  );
+}
 
 export default function Footer() {
   return (
@@ -16,8 +25,9 @@ export default function Footer() {
           <div className="mt-6 flex gap-4 text-sm">
             <a
               href={business.phoneHref}
-              className="text-paper/90 font-semibold hover:text-lime"
+              className="inline-flex items-center gap-2 text-paper/90 font-semibold hover:text-lime"
             >
+              <Phone size={15} strokeWidth={2.25} />
               {business.phone}
             </a>
           </div>
@@ -53,26 +63,44 @@ export default function Footer() {
           <p className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-metal mb-5">
             Find us
           </p>
-          <p className="text-sm text-paper/75 leading-relaxed">
-            {business.address.street}
-            <br />
-            {business.address.suburb} {business.address.state}{" "}
-            {business.address.postcode}
+          <p className="flex gap-2 text-sm text-paper/75 leading-relaxed">
+            <MapPin size={16} strokeWidth={2} className="mt-0.5 flex-none text-metal" />
+            <span>
+              {business.address.street}
+              <br />
+              {business.address.suburb} {business.address.state}{" "}
+              {business.address.postcode}
+            </span>
           </p>
           <a
             href={business.facebook}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 inline-block text-sm text-paper/75 hover:text-lime transition-colors"
+            className="mt-4 inline-flex items-center gap-2 text-sm text-paper/75 hover:text-lime transition-colors"
           >
-            Facebook &rarr;
+            <FacebookMark />
+            Facebook
+            <ArrowRight size={14} />
           </a>
         </div>
       </div>
       <div className="border-t border-line-on-dark py-6">
-        <p className="mx-auto max-w-[1400px] px-6 md:px-10 text-xs text-metal-dim">
-          &copy; 2026 McCaffery&rsquo;s Driving School. All rights reserved.
-        </p>
+        <div className="mx-auto max-w-[1400px] px-6 md:px-10 flex flex-wrap items-center justify-between gap-4">
+          <p className="text-xs text-metal-dim">
+            &copy; 2026 McCaffery&rsquo;s Driving School. All rights reserved.
+          </p>
+          <div className="flex gap-6 text-xs">
+            {legalNav.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="text-metal-dim hover:text-lime transition-colors"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+        </div>
       </div>
     </footer>
   );
