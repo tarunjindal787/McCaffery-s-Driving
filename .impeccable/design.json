@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T00:00:00.000Z",
+  "title": "Design System: McCaffery's Driving School",
+  "extensions": {
+    "colorMeta": {
+      "lime": {
+        "role": "primary",
+        "displayName": "Electric Lime",
+        "canonical": "#c6ff3d",
+        "tonalRamp": ["#1f2b05", "#394a09", "#577010", "#78971a", "#9fd822", "#c6ff3d", "#d9ff78", "#eeffbf"]
+      },
+      "lime-deep": {
+        "role": "primary-hover",
+        "displayName": "Lime Deep",
+        "canonical": "#9fd822",
+        "tonalRamp": ["#17200a", "#2c3a0f", "#466016", "#628918", "#9fd822", "#b6ea4a", "#d1f68e", "#ecfcc9"]
+      },
+      "midnight-navy": {
+        "role": "neutral",
+        "displayName": "Midnight Navy",
+        "canonical": "#0b1220",
+        "tonalRamp": ["#030509", "#070b14", "#0b1220", "#111a2d", "#1b2740", "#2e3c5c", "#5a6b8f", "#9aa6c2"]
+      },
+      "navy-deep": {
+        "role": "neutral",
+        "displayName": "Navy Deep",
+        "canonical": "#070b14",
+        "tonalRamp": ["#000000", "#02040a", "#070b14", "#0b1220", "#111a2d", "#1e2a44", "#49587f", "#8995b5"]
+      },
+      "navy-raised": {
+        "role": "neutral",
+        "displayName": "Navy Raised",
+        "canonical": "#111a2d",
+        "tonalRamp": ["#040609", "#0b1220", "#111a2d", "#1a2740", "#273858", "#3c5078", "#6a7fa6", "#aab6d1"]
+      },
+      "graphite": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "#15171c",
+        "tonalRamp": ["#030405", "#0a0b0d", "#15171c", "#20232a", "#2f333c", "#474d59", "#787f8d", "#b4b8c0"]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#fafaf8",
+        "tonalRamp": ["#4d4d49", "#73726c", "#99978e", "#c2c0b6", "#dedcd1", "#eeede6", "#fafaf8", "#ffffff"]
+      },
+      "paper-dim": {
+        "role": "neutral",
+        "displayName": "Paper Dim",
+        "canonical": "#e7e6e1",
+        "tonalRamp": ["#46453f", "#6a6960", "#908e83", "#b7b5a9", "#cfcdc2", "#dddbd3", "#e7e6e1", "#f3f2ee"]
+      },
+      "metal": {
+        "role": "neutral",
+        "displayName": "Metal",
+        "canonical": "#8a8f98",
+        "tonalRamp": ["#1e2023", "#35373b", "#4d525c", "#656b76", "#8a8f98", "#a7abb3", "#c6c9ce", "#e4e5e8"]
+      },
+      "metal-dim": {
+        "role": "neutral",
+        "displayName": "Metal Dim",
+        "canonical": "#4d525c",
+        "tonalRamp": ["#101113", "#1e2023", "#2c2f34", "#3a3e45", "#4d525c", "#6a6e76", "#949961", "#cdcfd3"]
+      },
+      "line-on-dark": {
+        "role": "neutral",
+        "displayName": "Line on Dark",
+        "canonical": "rgba(250, 250, 248, 0.12)",
+        "tonalRamp": ["rgba(250,250,248,0.04)", "rgba(250,250,248,0.08)", "rgba(250,250,248,0.12)", "rgba(250,250,248,0.18)", "rgba(250,250,248,0.24)", "rgba(250,250,248,0.32)", "rgba(250,250,248,0.45)", "rgba(250,250,248,0.6)"]
+      },
+      "line-on-light": {
+        "role": "neutral",
+        "displayName": "Line on Light",
+        "canonical": "rgba(11, 18, 32, 0.12)",
+        "tonalRamp": ["rgba(11,18,32,0.04)", "rgba(11,18,32,0.08)", "rgba(11,18,32,0.12)", "rgba(11,18,32,0.18)", "rgba(11,18,32,0.24)", "rgba(11,18,32,0.32)", "rgba(11,18,32,0.45)", "rgba(11,18,32,0.6)"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero h1 only; the system's largest, heaviest type." },
+      "headline": { "displayName": "Headline", "purpose": "Every SectionHeading title / section-level h2." },
+      "title": { "displayName": "Title", "purpose": "Divider-list sub-items: lesson names, reasons, FAQ questions." },
+      "body": { "displayName": "Body", "purpose": "Paragraph copy, width-capped by grid column rather than a fixed ch value." },
+      "label": { "displayName": "Label", "purpose": "Button text, form field labels, footer column headers — never a section kicker." }
+    },
+    "shadows": [
+      { "name": "accent-glow", "value": "0 10px 24px -10px rgba(198,255,61,0.55)", "purpose": "Soft lime-tinted glow under primary/solid-dark filled buttons. The system's only shadow." }
+    ],
+    "motion": [
+      { "name": "reveal-ease", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Scroll-entrance fade+rise easing used by the Reveal wrapper (0.5s duration, 24px default rise, viewport-once, respects prefers-reduced-motion and ?motion=off)." },
+      { "name": "state-transition", "value": "200ms", "purpose": "Default color/transform transition duration for button and link hover states." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one primary action per view — lime fill, navy-deep text, soft accent glow.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Book a Driving Lesson</a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 9999px; padding: 14px 28px; font-family: 'Unbounded', ui-sans-serif, system-ui, sans-serif; font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: 0.02em; transition: background-color 200ms, color 200ms, border-color 200ms; } .ds-btn-primary { background: #c6ff3d; color: #070b14; box-shadow: 0 10px 24px -10px rgba(198,255,61,0.55); border: none; } .ds-btn-primary:hover { background: #9fd822; } .ds-btn-primary:focus-visible { outline: 2px solid #c6ff3d; outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Dark-ground secondary action — transparent with a soft paper border, hovers to lime.",
+      "html": "<a class=\"ds-btn ds-btn-secondary\" href=\"#\">Explore Your Driving Journey</a>",
+      "css": ".ds-btn-secondary { background: transparent; color: #fafaf8; border: 1px solid rgba(250,250,248,0.4); } .ds-btn-secondary:hover { border-color: #c6ff3d; color: #c6ff3d; } .ds-btn-secondary:focus-visible { outline: 2px solid #c6ff3d; outline-offset: 3px; }"
+    },
+    {
+      "name": "Solid Dark Button",
+      "kind": "button",
+      "refersTo": "button-solid-dark",
+      "description": "Inverted-ground primary action, used when the button sits on the lime FinalCta section.",
+      "html": "<a class=\"ds-btn ds-btn-solid-dark\" href=\"#\">Book a Driving Lesson</a>",
+      "css": ".ds-btn-solid-dark { background: #070b14; color: #fafaf8; border: 1px solid #070b14; } .ds-btn-solid-dark:hover { background: #0b1220; } .ds-btn-solid-dark:focus-visible { outline: 2px solid #c6ff3d; outline-offset: 3px; }"
+    },
+    {
+      "name": "Enquiry Field",
+      "kind": "input",
+      "refersTo": null,
+      "description": "Dark-fill text input used by the enquiry form regardless of the page's section ground.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Full name</span><input class=\"ds-field-input\" placeholder=\"Jordan Lee\" /></label>",
+      "css": ".ds-field { display: block; } .ds-field-label { display: block; margin-bottom: 8px; font-family: 'Unbounded', ui-sans-serif, system-ui, sans-serif; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.02em; color: #8a8f98; } .ds-field-input { width: 100%; border-radius: 12px; border: 1px solid rgba(250,250,248,0.12); background: #070b14; padding: 12px 16px; font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; font-size: 14px; color: #fafaf8; } .ds-field-input::placeholder { color: #4d525c; } .ds-field-input:focus { border-color: #c6ff3d; outline: none; }"
+    },
+    {
+      "name": "FAQ Accordion Item",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Hairline-divider accordion row; open state marked by an inline SVG plus rotating into an X — no chevron glyph.",
+      "html": "<div class=\"ds-faq-item\"><button class=\"ds-faq-trigger\" aria-expanded=\"true\"><span class=\"ds-faq-q\">Do I need my own car?</span><svg class=\"ds-faq-icon ds-faq-icon-open\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M10 2.5 V17.5 M2.5 10 H17.5\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><p class=\"ds-faq-answer\">No — every lesson is in a dual-control instructor vehicle.</p></div>",
+      "css": ".ds-faq-item { border-bottom: 1px solid rgba(250,250,248,0.12); } .ds-faq-trigger { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 24px; padding: 24px 0; background: none; border: none; text-align: left; cursor: pointer; } .ds-faq-q { font-family: 'Unbounded', ui-sans-serif, system-ui, sans-serif; font-weight: 600; font-size: 18px; color: #fafaf8; } .ds-faq-icon { height: 16px; width: 16px; flex: none; color: #c6ff3d; transition: transform 200ms; } .ds-faq-icon-open { transform: rotate(45deg); } .ds-faq-answer { max-width: 42rem; padding-bottom: 24px; font-size: 14px; line-height: 1.6; color: rgba(250,250,248,0.65); }"
+    },
+    {
+      "name": "Divider List Row",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "The system's replacement for a card grid — repeating content as a hairline-bordered two-column row.",
+      "html": "<div class=\"ds-divider-list\"><div class=\"ds-divider-row\"><h3 class=\"ds-divider-title\">Learner Lessons</h3><p class=\"ds-divider-copy\">Start from the basics with a patient, structured first-lesson plan.</p></div></div>",
+      "css": ".ds-divider-list { border-top: 1px solid rgba(11,18,32,0.12); } .ds-divider-row { display: grid; gap: 16px; padding: 32px 0; border-bottom: 1px solid rgba(11,18,32,0.12); } @media (min-width: 768px) { .ds-divider-row { grid-template-columns: 1fr 1fr; align-items: center; gap: 40px; } } .ds-divider-title { font-family: 'Unbounded', ui-sans-serif, system-ui, sans-serif; font-weight: 700; font-size: 24px; color: #0b1220; } .ds-divider-copy { max-width: 28rem; font-size: 14px; line-height: 1.6; color: rgba(11,18,32,0.6); }"
+    },
+    {
+      "name": "Navbar",
+      "kind": "nav",
+      "refersTo": null,
+      "description": "Sticky, blurred-glass dark navbar with a lime-accented wordmark full-stop.",
+      "html": "<header class=\"ds-navbar\"><a class=\"ds-navbar-logo\" href=\"#\">McCaffery&rsquo;s<span class=\"ds-navbar-dot\">.</span></a><nav class=\"ds-navbar-links\"><a href=\"#\">Driving Lessons</a><a href=\"#\">Drive Ready</a><a href=\"#\">About</a></nav></header>",
+      "css": ".ds-navbar { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 16px 24px; background: rgba(7,11,20,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(250,250,248,0.12); } .ds-navbar-logo { font-family: 'Unbounded', ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-size: 18px; color: #fafaf8; text-decoration: none; } .ds-navbar-dot { color: #c6ff3d; } .ds-navbar-links { display: flex; gap: 32px; } .ds-navbar-links a { font-size: 14px; font-weight: 500; color: rgba(250,250,248,0.8); text-decoration: none; transition: color 200ms; } .ds-navbar-links a:hover { color: #c6ff3d; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Boutique Marque",
+    "overview": "McCaffery's reads like a premium automotive brand's site that happens to teach people to drive, not a driving-school template that happens to use dark mode. The system is dark-grounded, oversized, and asymmetrical: midnight navy and graphite fields carry a single saturated lime accent used sparingly and deliberately — on CTAs, active states, and the 3D scene's glow — never scattered across a page as decoration. Section rhythm alternates dark navy/graphite grounds with light paper grounds, giving the scroll a cinematic beat instead of a uniform page.\n\nComposition is editorial, not componentized: content is built from oversized headline blocks, offset grids (1.05fr/0.95fr, 0.9fr/1.1fr — never even halves), and hairline-divider lists where a generic template would reach for a rounded card grid. This was a deliberate, confirmed correction — an early pass shipped kickers/eyebrows and uniform card grids and both were removed in favor of the asymmetrical, kicker-free, divider-list language documented below. No unicode or icon-font glyphs appear anywhere; every icon in the shipped build is a hand-authored inline SVG.",
+    "keyCharacteristics": [
+      "Dark navy/graphite grounds alternating with light paper grounds, section by section.",
+      "One saturated accent (lime) used only on calls to action, active/open states, and the 3D scene's emissive glow.",
+      "Oversized Unbounded display type at extreme weights (700–900), set tight (leading-[0.98] to leading-[1.02]).",
+      "Asymmetrical, unequal-fraction grids; no centered hero, no uniform card grid.",
+      "Hairline border-t/divide-y lists replace cards wherever content repeats.",
+      "A signature WebGL 3D car-and-road scene in the hero, with a hand-drawn SVG fallback carrying the same material language."
+    ],
+    "rules": [
+      { "name": "The One Accent Rule", "body": "Lime is the only saturated color in the system. It appears on primary CTAs, one active/open state per interactive group, and the 3D scene's glow elements — never as a section background by itself except the single inverted FinalCta section, and never doubled up with a second saturated hue.", "section": "colors" },
+      { "name": "The No-Kicker Rule", "body": "No small-caps/eyebrow label sits above a heading anywhere in the shipped build. SectionHeading goes straight from section ground to h2; uppercase label styling is reserved for buttons and footer column headers, never used as a kicker. This was a confirmed correction from an earlier draft that used eyebrows; it is binding, not a style choice up for revisiting per-surface.", "section": "typography" },
+      { "name": "The Glow-Not-Lift Rule", "body": "The only permitted shadow is a soft, accent-colored glow under a lime-filled element. No neutral/black drop shadow, no hard offset, no card elevation.", "section": "elevation" },
+      { "name": "The Variant-Not-Override Rule", "body": "Button variants are mutually exclusive Tailwind class bundles chosen via the variant prop — never combine a variant with an extra className that tries to override its background/text color. Tailwind utility ordering does not reliably let a later override class beat a variant's own classes, so a conflicting override can silently lose. solid-dark exists for exactly this reason: an earlier attempt to force ghost-dark into a dark-fill button via override classes was unreliable, and the fix was adding solid-dark as its own first-class variant.", "section": "components" },
+      { "name": "The No-Remote-Environment Rule", "body": "Lighting is built entirely from local Three.js light primitives (ambient, hemisphere, directional, point). Do not add drei's <Environment preset=...> or any other remote-fetched HDR/IBL map to a production scene — fetching one over the network previously caused the entire canvas to silently stay blank in this environment. Every light in every 3D scene must be a local primitive.", "section": "components" }
+    ],
+    "dos": [
+      "Do keep lime to CTAs, one active state per interactive group, and the 3D scene's glow — not section backgrounds (except the single inverted FinalCta).",
+      "Do use rounded-full pill buttons for every CTA, and reach for a new named Button variant (not an override className) when a surface needs a color combination none of the five existing variants cover.",
+      "Do build repeating content as a hairline divide-y/border-t list, laid out in asymmetric or unequal-fraction grid columns.",
+      "Do alternate section ground color (navy-deep / graphite / paper) as the primary structuring device between sections.",
+      "Do author icons as inline SVG with currentColor strokes; keep every 3D scene's lighting to local primitives only.",
+      "Do respect prefers-reduced-motion and the ?motion=off escape hatch for every entrance animation and the hero's 3D-vs-static swap."
+    ],
+    "donts": [
+      "Don't place a small-caps/eyebrow \"kicker\" label above a section heading — SectionHeading goes straight to the headline; uppercase label styling is reserved for buttons, form field labels, and footer column headers.",
+      "Don't build a repeating-content section as a uniform rounded-card grid (grid grid-cols-3 gap-6 of bordered/shadowed boxes) — use the hairline-divider list instead.",
+      "Don't use a unicode glyph, emoji, or icon-font character as an icon anywhere; every icon is a hand-authored inline SVG.",
+      "Don't add a hard-edged, zero-offset, or neutral/black drop shadow to any surface — the system's only shadow is the soft lime-tinted glow on filled accent buttons.",
+      "Don't add <Environment preset=...> or any other remote-fetched HDR/environment map to a Three.js scene in this project.",
+      "Don't override a Button variant's color classes via an extra className — add a new variant instead; Tailwind's class ordering does not reliably let the override win."
+    ]
+  }
+}

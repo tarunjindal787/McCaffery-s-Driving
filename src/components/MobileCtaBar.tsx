@@ -1,0 +1,18 @@
+import { business } from "@/lib/business";
+import { Button } from "./Button";
+
+export default function MobileCtaBar() {
+  return (
+    <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 flex gap-3 border-t border-line-on-dark bg-navy-deep/95 backdrop-blur-md px-4 py-3">
+      <a
+        href={business.phoneHref}
+        className="flex-1 inline-flex items-center justify-center rounded-full border border-paper/30 py-3 text-sm font-display font-semibold text-paper"
+      >
+        Call Now
+      </a>
+      <Button href="/book-a-lesson" variant="primary" className="flex-1">
+        Book
+      </Button>
+    </div>
+  );
+}
