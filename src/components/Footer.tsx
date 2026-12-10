@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Phone, MapPin, ArrowRight } from "lucide-react";
-import { business, nav, legalNav } from "@/lib/business";
+import { business, legalNav } from "@/lib/business";
 
 function FacebookMark() {
   return (
@@ -10,61 +10,83 @@ function FacebookMark() {
   );
 }
 
+const exploreLinks = [
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
+  { href: "/driving-lessons", label: "Driving Lessons" },
+  { href: "/drive-ready", label: "Drive Ready" },
+];
+
+const usefulLinks = [
+  { href: "/service-areas", label: "Service Areas" },
+  { href: "/pricing", label: "Pricing" },
+  { href: "/contact", label: "Contact" },
+  ...legalNav,
+];
+
 export default function Footer() {
+  const year = new Date().getFullYear();
+
   return (
-    <footer className="border-t border-line-on-charcoal bg-charcoal">
-      <div className="mx-auto max-w-[1400px] px-6 md:px-10 py-16 grid gap-12 md:grid-cols-[1.3fr_1fr_1fr]">
+    <footer className="relative overflow-hidden border-t-2 border-green/25 bg-cream-soft">
+      <div
+        className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-sky/25 blur-3xl"
+        aria-hidden="true"
+      />
+      <div className="relative mx-auto max-w-[1400px] px-6 md:px-10 py-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1fr]">
         <div>
-          <p className="font-warm-display font-bold text-2xl text-cream">
-            McCaffery&rsquo;s<span className="text-sunshine">.</span>
+          <p className="font-warm-display font-bold text-2xl text-charcoal">
+            McCaffery&rsquo;s<span className="text-green">.</span>
           </p>
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-cream/60">
-            Learn with confidence. Real-world driving lessons across Emu
-            Plains, Penrith and the Lower Mountains, NSW.
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-charcoal/60">
+            Helping local learners feel comfortable, confident and ready for
+            the road.
           </p>
-          <div className="mt-6 flex gap-4 text-sm">
-            <a
-              href={business.phoneHref}
-              className="inline-flex items-center gap-2 text-cream/90 font-semibold hover:text-sunshine"
-            >
-              <Phone size={15} strokeWidth={2.25} />
-              {business.phone}
-            </a>
-          </div>
         </div>
 
         <div>
-          <p className="font-warm-display text-xs font-semibold uppercase tracking-[0.2em] text-cream/50 mb-5">
-            Site
+          <p className="font-warm-display text-xs font-semibold uppercase tracking-[0.15em] text-charcoal/45 mb-5">
+            Explore
           </p>
           <ul className="space-y-3 text-sm">
-            {nav.map((item) => (
+            {exploreLinks.map((item) => (
               <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="text-cream/75 hover:text-sunshine transition-colors"
-                >
+                <Link href={item.href} className="text-charcoal/70 hover:text-green transition-colors">
                   {item.label}
                 </Link>
               </li>
             ))}
-            <li>
-              <Link
-                href="/book-a-lesson"
-                className="text-cream/75 hover:text-sunshine transition-colors"
-              >
-                Book a Lesson
-              </Link>
-            </li>
           </ul>
         </div>
 
         <div>
-          <p className="font-warm-display text-xs font-semibold uppercase tracking-[0.2em] text-cream/50 mb-5">
-            Find us
+          <p className="font-warm-display text-xs font-semibold uppercase tracking-[0.15em] text-charcoal/45 mb-5">
+            Useful links
           </p>
-          <p className="flex gap-2 text-sm text-cream/75 leading-relaxed">
-            <MapPin size={16} strokeWidth={2} className="mt-0.5 flex-none text-cream/50" />
+          <ul className="space-y-3 text-sm">
+            {usefulLinks.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className="text-charcoal/70 hover:text-green transition-colors">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <p className="font-warm-display text-xs font-semibold uppercase tracking-[0.15em] text-charcoal/45 mb-5">
+            Get in touch
+          </p>
+          <a
+            href={business.phoneHref}
+            className="inline-flex items-center gap-2 text-sm text-charcoal/80 font-semibold hover:text-green transition-colors"
+          >
+            <Phone size={15} strokeWidth={2.25} />
+            {business.phone}
+          </a>
+          <p className="mt-4 flex gap-2 text-sm text-charcoal/70 leading-relaxed">
+            <MapPin size={16} strokeWidth={2} className="mt-0.5 flex-none text-charcoal/40" />
             <span>
               {business.address.street}
               <br />
@@ -76,7 +98,7 @@ export default function Footer() {
             href={business.facebook}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 inline-flex items-center gap-2 text-sm text-cream/75 hover:text-sunshine transition-colors"
+            className="mt-4 inline-flex items-center gap-2 text-sm text-charcoal/70 hover:text-green transition-colors"
           >
             <FacebookMark />
             Facebook
@@ -84,22 +106,15 @@ export default function Footer() {
           </a>
         </div>
       </div>
-      <div className="border-t border-line-on-charcoal py-6">
-        <div className="mx-auto max-w-[1400px] px-6 md:px-10 flex flex-wrap items-center justify-between gap-4">
-          <p className="text-xs text-cream/40">
-            &copy; 2026 McCaffery&rsquo;s Driving School. All rights reserved.
+
+      <div className="relative border-t border-line-on-cream py-6">
+        <div className="mx-auto max-w-[1400px] px-6 md:px-10 flex flex-wrap items-center justify-between gap-3">
+          <p className="font-warm-display text-sm text-charcoal/60">
+            Here&rsquo;s to happier, more confident journeys.
           </p>
-          <div className="flex gap-6 text-xs">
-            {legalNav.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="text-cream/40 hover:text-sunshine transition-colors"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </div>
+          <p className="text-xs text-charcoal/40">
+            &copy; {year} McCaffery&rsquo;s Driving School. All rights reserved.
+          </p>
         </div>
       </div>
     </footer>

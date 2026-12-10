@@ -12,30 +12,30 @@ export const metadata: Metadata = {
 
 export default function BookALessonPage() {
   return (
-    <section className="bg-navy-deep py-20 md:py-28">
-      <Container className="grid gap-16 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
+    <section className="bg-cream py-16 md:py-24">
+      <Container className="grid gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
         <Reveal>
-          <h1 className="font-display font-extrabold text-[clamp(2.25rem,5vw,4rem)] leading-[0.98] text-paper max-w-md">
+          <h1 className="font-warm-display font-bold text-[clamp(1.9rem,4vw,2.9rem)] leading-[1.1] text-charcoal max-w-md">
             Book your first lesson.
           </h1>
-          <p className="mt-6 max-w-sm text-lg leading-relaxed text-paper/65">
+          <p className="mt-5 max-w-sm text-base md:text-lg leading-relaxed text-charcoal/70">
             Fill in a few details and we&rsquo;ll be in touch to confirm your
             lesson. Prefer to talk it through first?
           </p>
           <a
             href={business.phoneHref}
-            className="mt-6 inline-flex items-center gap-2 font-display font-semibold text-lime"
+            className="mt-5 inline-flex items-center gap-2 font-warm-display font-semibold text-green-deep"
           >
             Call {business.phone} &rarr;
           </a>
 
-          <div className="mt-14 border-t border-line-on-dark pt-8 max-w-sm">
-            <p className="font-display font-semibold text-sm uppercase tracking-wide text-metal mb-3">
+          <div className="mt-12 border-t border-line-on-cream pt-7 max-w-sm">
+            <p className="font-warm-display font-semibold text-xs uppercase tracking-wide text-charcoal/45 mb-3">
               Not sure what you need yet?
             </p>
-            <p className="text-sm leading-relaxed text-paper/60">
+            <p className="text-sm leading-relaxed text-charcoal/60">
               Try the{" "}
-              <a href="/drive-ready" className="text-lime underline underline-offset-2">
+              <a href="/drive-ready" className="text-green-deep underline underline-offset-2">
                 Drive Ready confidence check
               </a>{" "}
               first for a personalised lesson pathway.

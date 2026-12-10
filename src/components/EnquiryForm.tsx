@@ -2,6 +2,8 @@
 
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
+import { motion } from "motion/react";
+import { CheckCircle2, AlertCircle } from "lucide-react";
 import { submitEnquiry, type EnquiryKind, type EnquiryState } from "@/lib/enquiries";
 import { lessonServices, business } from "@/lib/business";
 
@@ -13,7 +15,7 @@ function SubmitButton({ label }: { label: string }) {
     <button
       type="submit"
       disabled={pending}
-      className="inline-flex items-center justify-center rounded-full bg-lime px-8 py-4 font-display font-semibold text-sm uppercase tracking-wide text-navy-deep shadow-[0_10px_24px_-10px_rgba(198,255,61,0.55)] transition-colors hover:bg-lime-deep disabled:opacity-60"
+      className="inline-flex items-center justify-center rounded-full bg-green px-8 py-4 font-warm-display font-semibold text-sm text-cream shadow-[0_10px_24px_-10px_rgba(102,140,99,0.45)] transition-colors hover:bg-green-deep disabled:opacity-60"
     >
       {pending ? "Sending…" : label}
     </button>
@@ -21,7 +23,7 @@ function SubmitButton({ label }: { label: string }) {
 }
 
 const fieldClass =
-  "w-full rounded-xl border border-line-on-dark bg-navy-deep px-4 py-3 text-sm text-paper placeholder:text-metal-dim focus:border-lime";
+  "w-full rounded-xl border border-line-on-cream bg-cream-soft px-4 py-3 text-sm text-charcoal placeholder:text-charcoal/35 focus:border-green focus:outline-none transition-colors";
 
 function Field({
   label,
@@ -32,7 +34,7 @@ function Field({
 }) {
   return (
     <label className="block">
-      <span className="mb-2 block text-xs font-semibold uppercase tracking-wide text-metal">
+      <span className="mb-2 block font-warm-display text-xs font-semibold uppercase tracking-wide text-charcoal/50">
         {label}
       </span>
       {children}
@@ -46,24 +48,32 @@ export default function EnquiryForm({ kind }: { kind: EnquiryKind }) {
 
   if (state.status === "success" || state.status === "no-backend") {
     return (
-      <div className="rounded-3xl border border-line-on-dark bg-navy-raised p-8 md:p-10">
-        <p
-          className={`font-display font-bold text-xl ${state.status === "success" ? "text-lime" : "text-paper"}`}
-        >
-          {state.status === "success" ? "Enquiry sent" : "Give us a call instead"}
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-paper/70">
-          {state.message}
-        </p>
+      <motion.div
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+        className="rounded-[1.75rem] bg-cream p-8 md:p-10 shadow-[0_18px_50px_-24px_rgba(48,54,48,0.25)]"
+      >
+        <div className="flex items-center gap-3">
+          {state.status === "success" ? (
+            <CheckCircle2 size={26} strokeWidth={2} className="flex-none text-green" />
+          ) : (
+            <AlertCircle size={26} strokeWidth={2} className="flex-none text-sunshine" />
+          )}
+          <p className="font-warm-display font-bold text-xl text-charcoal">
+            {state.status === "success" ? "Enquiry sent" : "Give us a call instead"}
+          </p>
+        </div>
+        <p className="mt-3 text-sm leading-relaxed text-charcoal/65">{state.message}</p>
         {state.status === "no-backend" ? (
           <a
             href={business.phoneHref}
-            className="mt-5 inline-flex items-center justify-center rounded-full bg-lime px-7 py-3.5 font-display font-semibold text-sm uppercase tracking-wide text-navy-deep"
+            className="mt-5 inline-flex items-center justify-center rounded-full bg-green px-7 py-3.5 font-warm-display font-semibold text-sm text-cream hover:bg-green-deep transition-colors"
           >
             Call {business.phone}
           </a>
         ) : null}
-      </div>
+      </motion.div>
     );
   }
 
@@ -78,6 +88,13 @@ export default function EnquiryForm({ kind }: { kind: EnquiryKind }) {
         className="hidden"
         aria-hidden="true"
       />
+
+      {state.status === "error" ? (
+        <div className="flex items-start gap-2.5 rounded-xl bg-sunshine/30 px-4 py-3 text-sm text-charcoal">
+          <AlertCircle size={16} strokeWidth={2.25} className="mt-0.5 flex-none" />
+          {state.message}
+        </div>
+      ) : null}
 
       <div className="grid gap-6 sm:grid-cols-2">
         <Field label="Full name">
@@ -98,21 +115,20 @@ export default function EnquiryForm({ kind }: { kind: EnquiryKind }) {
         <input name="email" type="email" className={fieldClass} placeholder="you@example.com" />
       </Field>
 
+      <Field label="What type of lesson are you interested in?">
+        <select name="lessonType" className={fieldClass} defaultValue="">
+          <option value="">Not sure yet / general enquiry</option>
+          {lessonServices.map((l) => (
+            <option key={l.slug} value={l.name}>
+              {l.name}
+            </option>
+          ))}
+        </select>
+      </Field>
+
       {kind === "booking" ? (
         <>
           <div className="grid gap-6 sm:grid-cols-2">
-            <Field label="Preferred lesson type">
-              <select name="lessonType" className={fieldClass} defaultValue="">
-                <option value="" disabled>
-                  Select a lesson type
-                </option>
-                {lessonServices.map((l) => (
-                  <option key={l.slug} value={l.name}>
-                    {l.name}
-                  </option>
-                ))}
-              </select>
-            </Field>
             <Field label="Driving experience">
               <select name="experience" className={fieldClass} defaultValue="">
                 <option value="" disabled>
@@ -124,6 +140,13 @@ export default function EnquiryForm({ kind }: { kind: EnquiryKind }) {
                 <option>Licensed, returning after a break</option>
               </select>
             </Field>
+            <Field label="Pickup suburb">
+              <input
+                name="pickupSuburb"
+                className={fieldClass}
+                placeholder="e.g. Emu Plains"
+              />
+            </Field>
           </div>
 
           <div className="grid gap-6 sm:grid-cols-2">
@@ -134,14 +157,6 @@ export default function EnquiryForm({ kind }: { kind: EnquiryKind }) {
               <input name="preferredTime" type="time" className={fieldClass} />
             </Field>
           </div>
-
-          <Field label="Pickup suburb">
-            <input
-              name="pickupSuburb"
-              className={fieldClass}
-              placeholder="e.g. Emu Plains"
-            />
-          </Field>
         </>
       ) : null}
 
@@ -158,12 +173,12 @@ export default function EnquiryForm({ kind }: { kind: EnquiryKind }) {
         />
       </Field>
 
-      <p className="text-xs leading-relaxed text-metal">
+      <p className="text-xs leading-relaxed text-charcoal/45">
         We only use these details to respond to your enquiry — never shared
         with anyone else.
       </p>
 
-      <SubmitButton label={kind === "booking" ? "Send Booking Enquiry" : "Send Message"} />
+      <SubmitButton label={kind === "booking" ? "Send Booking Enquiry" : "Send My Enquiry"} />
     </form>
   );
 }
