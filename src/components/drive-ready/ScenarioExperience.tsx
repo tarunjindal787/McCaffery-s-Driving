@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { Button } from "@/components/Button";
 import { scenarios, type ScenarioId } from "@/lib/driveReadyScenarios";
 
@@ -52,6 +52,7 @@ const icons: Record<ScenarioId, ReactNode> = {
 export default function ScenarioExperience() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [revealed, setRevealed] = useState<Record<number, boolean>>({});
+  const reducedMotion = useReducedMotion();
   const active = scenarios[activeIndex];
 
   return (
@@ -88,7 +89,7 @@ export default function ScenarioExperience() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
-          transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: reducedMotion ? 0 : 0.25, ease: [0.16, 1, 0.3, 1] }}
           className="mt-8 rounded-[2rem] bg-cream p-8 md:p-10 shadow-[0_18px_50px_-24px_rgba(48,54,48,0.2)]"
         >
           <div className="flex items-start gap-5">

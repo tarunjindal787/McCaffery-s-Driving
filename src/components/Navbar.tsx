@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Menu, X, Phone } from "lucide-react";
 import { nav, business } from "@/lib/business";
 import { Button } from "./Button";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const reducedMotion = useReducedMotion();
   const pathname = usePathname();
 
   useEffect(() => {
@@ -89,7 +90,7 @@ export default function Navbar() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: reducedMotion ? 0 : 0.2, ease: [0.16, 1, 0.3, 1] }}
             className="lg:hidden overflow-hidden border-t border-line-on-cream bg-cream"
           >
             <div className="px-6 py-6">

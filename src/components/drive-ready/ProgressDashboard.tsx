@@ -1,3 +1,5 @@
+import ProgressRing from "./ProgressRing";
+
 const skills = [
   { name: "Vehicle control", status: "mastered" as const },
   { name: "Roundabouts", status: "mastered" as const },
@@ -52,12 +54,17 @@ export default function ProgressDashboard() {
           <p className="font-warm-display font-semibold text-sm text-charcoal/50 mb-4">
             Lessons completed
           </p>
-          <p className="font-warm-display font-bold text-4xl text-charcoal">
-            {lessonsCompleted}
-            <span className="text-charcoal/35 text-2xl"> / {lessonsTotal}</span>
-          </p>
-          <div className="mt-4 h-2.5 w-full max-w-xs overflow-hidden rounded-full bg-charcoal/10">
-            <div className="h-full rounded-full bg-green" style={{ width: `${pct}%` }} />
+          <div className="flex items-center gap-5">
+            <div className="relative flex-none">
+              <ProgressRing pct={pct} />
+              <div className="absolute inset-0 flex flex-col items-center justify-center">
+                <span className="font-warm-display font-bold text-2xl text-charcoal">{pct}%</span>
+              </div>
+            </div>
+            <p className="font-warm-display font-bold text-3xl text-charcoal">
+              {lessonsCompleted}
+              <span className="text-charcoal/35 text-xl"> / {lessonsTotal}</span>
+            </p>
           </div>
 
           <p className="font-warm-display font-semibold text-sm text-charcoal/50 mt-10 mb-3">

@@ -112,8 +112,8 @@ export default function ContactPage() {
 
             <div className="mt-8 relative h-36 w-full max-w-xs rounded-2xl overflow-hidden">
               <ParallaxImage
-                src={images.handsOnWheel.src}
-                alt={images.handsOnWheel.alt}
+                src={images.localMarket.src}
+                alt={images.localMarket.alt}
                 className="h-full w-full"
                 strength={12}
                 sizes="20rem"

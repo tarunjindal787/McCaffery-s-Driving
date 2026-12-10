@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { CheckCircle2, AlertCircle } from "lucide-react";
 import { submitEnquiry, type EnquiryKind, type EnquiryState } from "@/lib/enquiries";
 import { lessonServices, business } from "@/lib/business";
@@ -45,13 +45,14 @@ function Field({
 export default function EnquiryForm({ kind }: { kind: EnquiryKind }) {
   const action = submitEnquiry.bind(null, kind);
   const [state, formAction] = useActionState(action, initialState);
+  const reducedMotion = useReducedMotion();
 
   if (state.status === "success" || state.status === "no-backend") {
     return (
       <motion.div
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: reducedMotion ? 0 : 0.35, ease: [0.16, 1, 0.3, 1] }}
         className="rounded-[1.75rem] bg-cream p-8 md:p-10 shadow-[0_18px_50px_-24px_rgba(48,54,48,0.25)]"
       >
         <div className="flex items-center gap-3">

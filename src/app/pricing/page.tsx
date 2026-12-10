@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Check, Mail, MessageSquare, ListChecks, Rocket } from "lucide-react";
+import { Check, Mail, MessageSquare, ListChecks, Rocket, PlayCircle, Layers, Target } from "lucide-react";
 import Container from "@/components/Container";
 import Reveal from "@/components/Reveal";
 import { Button } from "@/components/Button";
@@ -18,6 +18,8 @@ export const metadata: Metadata = {
 const packages = [
   {
     name: "Single Lesson",
+    icon: PlayCircle,
+    tint: "bg-sky/50",
     description: "One lesson, no commitment — a good way to start.",
     included: [
       "Flexible booking, no package to commit to",
@@ -27,6 +29,8 @@ const packages = [
   },
   {
     name: "Learner Package",
+    icon: Layers,
+    tint: "bg-sunshine/50",
     description: "Multiple lessons booked together as you build experience.",
     included: [
       "Progress tracked lesson to lesson",
@@ -36,6 +40,8 @@ const packages = [
   },
   {
     name: "Test-Ready Package",
+    icon: Target,
+    tint: "bg-green/25",
     description: "A short, focused run of lessons in the weeks before your test.",
     included: [
       "Mock test runs with honest feedback",
@@ -108,7 +114,10 @@ export default function PricingPage() {
           <div className="grid gap-6 md:grid-cols-3">
             {packages.map((p, i) => (
               <Reveal key={p.name} delay={i * 0.07} className="rounded-[1.75rem] bg-cream p-8">
-                <p className="font-warm-display font-bold text-2xl text-charcoal">{p.name}</p>
+                <div className={`flex h-12 w-12 items-center justify-center rounded-full ${p.tint} text-charcoal`}>
+                  <p.icon size={20} strokeWidth={1.75} />
+                </div>
+                <p className="mt-5 font-warm-display font-bold text-2xl text-charcoal">{p.name}</p>
                 <p className="mt-3 text-sm leading-relaxed text-charcoal/60">{p.description}</p>
                 <p className="mt-6 font-warm-display font-semibold text-green-deep">
                   Contact us for current pricing

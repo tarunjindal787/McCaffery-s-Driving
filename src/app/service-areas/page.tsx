@@ -156,15 +156,22 @@ export default function ServiceAreasPage() {
               Get comfortable on the roads around you.
             </h2>
           </Reveal>
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-            {[images.forestDrivePOV, images.handsOnWheel, images.joyfulDrive, images.countryRoadSunset].map(
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
+            {[
+              images.roundaboutAerial,
+              images.suburbAerial,
+              images.forestDrivePOV,
+              images.countryRoadSunset,
+              images.handsOnWheel,
+              images.joyfulDrive,
+            ].map(
               (img, i) => (
                 <Reveal
                   key={img.alt}
                   delay={i * 0.05}
-                  className={`relative h-40 md:h-56 rounded-2xl overflow-hidden ${i === 1 || i === 2 ? "md:mt-8" : ""}`}
+                  className={`relative h-40 md:h-52 rounded-2xl overflow-hidden ${i % 3 === 1 ? "md:mt-8" : ""}`}
                 >
-                  <ParallaxImage src={img.src} alt={img.alt} className="h-full w-full" strength={12} sizes="25vw" />
+                  <ParallaxImage src={img.src} alt={img.alt} className="h-full w-full" strength={12} sizes="33vw" />
                 </Reveal>
               ),
             )}

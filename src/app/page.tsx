@@ -2,7 +2,9 @@ import Hero from "@/components/home/Hero";
 import TrustStrip from "@/components/home/TrustStrip";
 import UnderstandCustomer from "@/components/home/UnderstandCustomer";
 import LessonsOverview from "@/components/home/LessonsOverview";
+import ConfidenceJourney from "@/components/home/ConfidenceJourney";
 import HowItWorks from "@/components/home/HowItWorks";
+import OpenRoadVideo from "@/components/home/OpenRoadVideo";
 import DriveReadyTeaser from "@/components/home/DriveReadyTeaser";
 import LocalConnection from "@/components/home/LocalConnection";
 import RealTrust from "@/components/home/RealTrust";
@@ -16,7 +18,9 @@ export default function Home() {
       <TrustStrip />
       <UnderstandCustomer />
       <LessonsOverview />
+      <ConfidenceJourney />
       <HowItWorks />
+      <OpenRoadVideo />
       <DriveReadyTeaser />
       <LocalConnection />
       <RealTrust />

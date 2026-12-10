@@ -53,4 +53,19 @@ export const images = {
     alt: "Two people inside a car during a daytime drive, seen from behind the driver and passenger seats",
     credit: "Orkun Azap",
   },
+  roundaboutAerial: {
+    src: unsplash("photo-1752199908720-e5aaa67909e7", 1600),
+    alt: "Aerial drone view of a suburban roundabout in Brisbane, Australia, at golden hour, with cars circulating and solar-panelled rooftops nearby",
+    credit: "Benny Hassum",
+  },
+  suburbAerial: {
+    src: unsplash("photo-1772326281137-b617cbf77c5f", 1600),
+    alt: "Aerial view of a Sydney, NSW suburban neighbourhood with curving streets and houses with solar-panelled roofs",
+    credit: "Shanjir H",
+  },
+  localMarket: {
+    src: unsplash("photo-1619109030670-8306b0889666", 1600),
+    alt: "A sunny daytime street scene at a Sydney market, with people browsing stalls under market tents",
+    credit: "Kate Darmody",
+  },
 } as const;

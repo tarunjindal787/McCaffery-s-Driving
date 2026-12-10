@@ -1,8 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
-import { ArrowLeft, Check } from "lucide-react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+import { ArrowLeft, Check, Sparkles } from "lucide-react";
 import { Button } from "@/components/Button";
 import { lessonServices } from "@/lib/business";
 
@@ -113,6 +113,7 @@ export default function ConfidenceQuiz() {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<number[]>([]);
   const [finished, setFinished] = useState(false);
+  const reducedMotion = useReducedMotion();
 
   const result = useMemo(() => {
     if (!finished) return null;
@@ -147,10 +148,25 @@ export default function ConfidenceQuiz() {
     const matchedLessons = lessonServices.filter((l) => result.lessons.includes(l.slug));
 
     return (
-      <div className="rounded-[2rem] bg-cream p-8 md:p-12 shadow-[0_18px_50px_-24px_rgba(48,54,48,0.25)]">
-        <p className="font-warm-display text-sm font-semibold text-green-deep">
-          Your next step
-        </p>
+      <motion.div
+        initial={{ opacity: 0, scale: 0.97 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: reducedMotion ? 0 : 0.35, ease: [0.16, 1, 0.3, 1] }}
+        className="rounded-[2rem] bg-cream p-8 md:p-12 shadow-[0_18px_50px_-24px_rgba(48,54,48,0.25)]"
+      >
+        <div className="flex items-center gap-2">
+          <motion.span
+            initial={{ scale: 0, rotate: -15 }}
+            animate={{ scale: 1, rotate: 0 }}
+            transition={{ duration: reducedMotion ? 0 : 0.4, delay: reducedMotion ? 0 : 0.15, ease: [0.34, 1.56, 0.64, 1] }}
+            className="flex h-8 w-8 items-center justify-center rounded-full bg-sunshine/50 text-charcoal"
+          >
+            <Sparkles size={16} strokeWidth={2.25} />
+          </motion.span>
+          <p className="font-warm-display text-sm font-semibold text-green-deep">
+            Your next step
+          </p>
+        </div>
         <h3 className="mt-2 font-warm-display font-bold text-2xl md:text-3xl text-charcoal max-w-lg">
           Your next step towards confident driving.
         </h3>
@@ -216,7 +232,7 @@ export default function ConfidenceQuiz() {
             Retake the check
           </Button>
         </div>
-      </div>
+      </motion.div>
     );
   }
 
@@ -239,7 +255,7 @@ export default function ConfidenceQuiz() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
-          transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: reducedMotion ? 0 : 0.25, ease: [0.16, 1, 0.3, 1] }}
         >
           <p className="font-warm-display text-sm font-semibold text-charcoal/45 mb-3">
             Question {step + 1} of {questions.length} &middot; take your time

@@ -5,6 +5,7 @@ import Reveal from "@/components/Reveal";
 import { Button } from "@/components/Button";
 import ParallaxImage from "@/components/ParallaxImage";
 import JourneySteps from "@/components/JourneySteps";
+import LessonFinder from "@/components/driving-lessons/LessonFinder";
 import { business, lessonServices } from "@/lib/business";
 import { images } from "@/lib/images";
 
@@ -23,7 +24,7 @@ const featuredSlugs = [
 
 const imageBySlug: Record<string, (typeof images)[keyof typeof images]> = {
   "beginner-driving-lessons": images.gumTreeDirtRoad,
-  "learner-driver-training": images.treeLinedRoad,
+  "learner-driver-training": images.suburbAerial,
   "driving-test-preparation": images.forestDrivePOV,
   "refresher-driving-lessons": images.handsOnWheel,
 };
@@ -55,7 +56,7 @@ export default function DrivingLessonsPage() {
               preparing for your test, we&rsquo;ll help you take the next step.
             </p>
             <div className="mt-8">
-              <Button href="#lessons" variant="warm-primary">
+              <Button href="#finder" variant="warm-primary">
                 Find Your Lesson
               </Button>
             </div>
@@ -73,6 +74,8 @@ export default function DrivingLessonsPage() {
           </Reveal>
         </Container>
       </section>
+
+      <LessonFinder />
 
       <div id="lessons">
         {/* Featured service — large, image-led */}

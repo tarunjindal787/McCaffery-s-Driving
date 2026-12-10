@@ -105,6 +105,32 @@ export default function AboutPage() {
         </Container>
       </section>
 
+      {/* Warm photo collage */}
+      <section className="bg-cream-soft">
+        <Container className="py-20 md:py-24">
+          <Reveal className="mb-10 max-w-lg">
+            <h2 className="font-warm-display font-bold text-2xl md:text-3xl text-charcoal">
+              What a comfortable lesson looks like.
+            </h2>
+          </Reveal>
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
+            {[
+              { img: images.lessonInProgress, cls: "" },
+              { img: images.localMarket, cls: "md:mt-10" },
+              { img: images.handsOnWheel, cls: "col-span-2 md:col-span-1" },
+            ].map(({ img, cls }, i) => (
+              <Reveal
+                key={img.alt}
+                delay={i * 0.06}
+                className={`relative h-44 md:h-64 rounded-2xl overflow-hidden ${cls}`}
+              >
+                <ParallaxImage src={img.src} alt={img.alt} className="h-full w-full" strength={14} sizes="33vw" />
+              </Reveal>
+            ))}
+          </div>
+        </Container>
+      </section>
+
       {/* Why the right learning environment matters */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0">
