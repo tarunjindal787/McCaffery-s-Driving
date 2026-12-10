@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Check, Mail, MessageSquare, ListChecks, Rocket, PlayCircle, Layers, Target } from "lucide-react";
+import { Check, Mail, MessageSquare, ListChecks, Rocket, PlayCircle, Layers, Target, Phone, MessageCircleQuestion } from "lucide-react";
 import Container from "@/components/Container";
 import Reveal from "@/components/Reveal";
 import { Button } from "@/components/Button";
@@ -151,11 +151,25 @@ export default function PricingPage() {
       <JourneySteps heading="What to expect." steps={steps} />
 
       <section className="bg-cream-soft">
-        <Container className="py-20 md:py-24 grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+        <Container className="py-20 md:py-24 grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
           <Reveal>
-            <h2 className="font-warm-display font-bold text-3xl md:text-4xl leading-[1.1] text-charcoal">
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-sunshine/50 text-charcoal">
+              <MessageCircleQuestion size={22} strokeWidth={1.75} />
+            </div>
+            <h2 className="mt-5 font-warm-display font-bold text-3xl md:text-4xl leading-[1.1] text-charcoal">
               Pricing questions, answered plainly.
             </h2>
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-charcoal/60">
+              No pricing games, just straight answers. Anything else, give
+              us a call.
+            </p>
+            <a
+              href={business.phoneHref}
+              className="mt-5 inline-flex items-center gap-2 font-warm-display text-sm font-semibold text-green-deep"
+            >
+              <Phone size={15} strokeWidth={2.25} />
+              {business.phone}
+            </a>
           </Reveal>
           <Reveal delay={0.08}>
             <FaqAccordion items={pricingFaqs} tone="warm" />
