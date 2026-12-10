@@ -3,8 +3,8 @@ import { Check, Mail, MessageSquare, ListChecks, Rocket, PlayCircle, Layers, Tar
 import Container from "@/components/Container";
 import Reveal from "@/components/Reveal";
 import { Button } from "@/components/Button";
-import ParallaxImage from "@/components/ParallaxImage";
 import JourneySteps from "@/components/JourneySteps";
+import PageHero from "@/components/PageHero";
 import FaqAccordion from "@/components/FaqAccordion";
 import { business } from "@/lib/business";
 import { images } from "@/lib/images";
@@ -84,30 +84,26 @@ const pricingFaqs = [
 export default function PricingPage() {
   return (
     <>
-      <section className="relative overflow-hidden bg-cream">
-        <div className="pointer-events-none absolute right-10 top-0 h-60 w-60 rounded-full bg-green/15 blur-3xl" aria-hidden="true" />
-        <Container className="relative grid gap-12 pt-16 pb-16 md:pt-24 md:pb-20 lg:grid-cols-[1fr_1fr] lg:items-center">
-          <Reveal>
-            <h1 className="font-warm-display font-bold text-[clamp(2rem,4.4vw,3.25rem)] leading-[1.1] text-charcoal max-w-lg">
-              Straightforward lessons. No surprises.
-            </h1>
-            <p className="mt-6 max-w-md text-base md:text-lg leading-relaxed text-charcoal/70">
-              Find out about lesson options and get in touch for the latest
-              pricing.
-            </p>
-          </Reveal>
-          <Reveal delay={0.1} className="relative h-64 md:h-80 rounded-[2rem] overflow-hidden">
-            <ParallaxImage
-              src={images.handsOnWheel.src}
-              alt={images.handsOnWheel.alt}
-              className="h-full w-full"
-              priority
-              strength={22}
-              sizes="(min-width: 1024px) 50vw, 100vw"
-            />
-          </Reveal>
-        </Container>
-      </section>
+      <PageHero
+        image={images.handsOnWheel}
+        minHeight="lg:min-h-[58vh]"
+        decoration={
+          <div
+            className="pointer-events-none absolute -left-16 top-0 h-60 w-60 rounded-full bg-green/15 blur-3xl hidden lg:block"
+            aria-hidden="true"
+          />
+        }
+      >
+        <Reveal>
+          <h1 className="font-warm-display font-bold text-[clamp(2rem,4.4vw,3.25rem)] leading-[1.1] text-charcoal max-w-lg">
+            Straightforward lessons. No surprises.
+          </h1>
+          <p className="mt-6 max-w-md text-base md:text-lg leading-relaxed text-charcoal/70">
+            Find out about lesson options and get in touch for the latest
+            pricing.
+          </p>
+        </Reveal>
+      </PageHero>
 
       <section className="bg-cream-soft">
         <Container className="py-20 md:py-24">

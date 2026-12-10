@@ -3,6 +3,7 @@ import Container from "@/components/Container";
 import Reveal from "@/components/Reveal";
 import { Button } from "@/components/Button";
 import ParallaxImage from "@/components/ParallaxImage";
+import PageHero from "@/components/PageHero";
 import { images } from "@/lib/images";
 
 export const metadata: Metadata = {
@@ -14,31 +15,28 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <section className="relative overflow-hidden bg-cream">
-        <div className="pointer-events-none absolute right-0 -top-16 h-72 w-72 rounded-full bg-sky/40 blur-3xl" aria-hidden="true" />
-        <Container className="relative grid gap-12 pt-16 pb-16 md:pt-24 md:pb-20 lg:grid-cols-[1fr_1.05fr] lg:items-center">
-          <Reveal>
-            <h1 className="font-warm-display font-bold text-[clamp(2rem,4.4vw,3.25rem)] leading-[1.1] text-charcoal max-w-lg">
-              Good people. Patient teaching.{" "}
-              <span className="text-green">More confident drivers.</span>
-            </h1>
-            <p className="mt-6 max-w-md text-base md:text-lg leading-relaxed text-charcoal/70">
-              Learning to drive is about more than passing a test. It&rsquo;s
-              about feeling comfortable, capable and ready for the road.
-            </p>
-          </Reveal>
-          <Reveal delay={0.1} className="relative h-64 md:h-80 lg:h-[26rem] rounded-[2rem] overflow-hidden">
-            <ParallaxImage
-              src={images.joyfulDrive.src}
-              alt={images.joyfulDrive.alt}
-              className="h-full w-full"
-              priority
-              strength={22}
-              sizes="(min-width: 1024px) 50vw, 100vw"
-            />
-          </Reveal>
-        </Container>
-      </section>
+      <PageHero
+        image={images.joyfulDrive}
+        objectPosition="50% 25%"
+        minHeight="lg:min-h-[62vh]"
+        decoration={
+          <div
+            className="pointer-events-none absolute -left-24 -top-16 h-72 w-72 rounded-full bg-sky/40 blur-3xl hidden lg:block"
+            aria-hidden="true"
+          />
+        }
+      >
+        <Reveal>
+          <h1 className="font-warm-display font-bold text-[clamp(2rem,4.4vw,3.25rem)] leading-[1.1] text-charcoal max-w-lg">
+            Good people. Patient teaching.{" "}
+            <span className="text-green">More confident drivers.</span>
+          </h1>
+          <p className="mt-6 max-w-md text-base md:text-lg leading-relaxed text-charcoal/70">
+            Learning to drive is about more than passing a test. It&rsquo;s
+            about feeling comfortable, capable and ready for the road.
+          </p>
+        </Reveal>
+      </PageHero>
 
       {/* Meet the people behind the lessons */}
       <section className="bg-cream-soft">

@@ -11,6 +11,7 @@ export default function ParallaxImage({
   strength = 60,
   priority = false,
   sizes = "100vw",
+  objectPosition,
 }: {
   src: string;
   alt: string;
@@ -18,6 +19,9 @@ export default function ParallaxImage({
   strength?: number;
   priority?: boolean;
   sizes?: string;
+  /** Override the default centered crop, e.g. "50% 25%" to keep a face in
+   * frame on a tall mobile crop. Defaults to center via plain object-cover. */
+  objectPosition?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
@@ -37,6 +41,7 @@ export default function ParallaxImage({
           loading={priority ? "eager" : "lazy"}
           sizes={sizes}
           className="object-cover"
+          style={objectPosition ? { objectPosition } : undefined}
         />
       </motion.div>
     </div>

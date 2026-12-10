@@ -3,7 +3,7 @@ import { Compass, Eye, TrendingUp } from "lucide-react";
 import Container from "@/components/Container";
 import Reveal from "@/components/Reveal";
 import { Button } from "@/components/Button";
-import ParallaxImage from "@/components/ParallaxImage";
+import PageHero from "@/components/PageHero";
 import JourneySteps from "@/components/JourneySteps";
 import ScenarioExperience from "@/components/drive-ready/ScenarioExperience";
 import ConfidenceQuiz from "@/components/drive-ready/ConfidenceQuiz";
@@ -41,53 +41,42 @@ export default function DriveReadyPage() {
   return (
     <>
       {/* Intro */}
-      <section className="relative overflow-hidden bg-cream">
-        <div className="pointer-events-none absolute -left-20 top-10 h-64 w-64 rounded-full bg-sunshine/35 blur-3xl" aria-hidden="true" />
-        <Container className="relative grid gap-12 pt-16 pb-16 md:pt-24 md:pb-20 lg:grid-cols-[1fr_1.05fr] lg:items-center">
-          <Reveal>
-            <p className="font-warm-display text-xs font-semibold tracking-[0.15em] text-green-deep uppercase">
-              Your driving journey starts here
-            </p>
-            <h1 className="mt-3 font-warm-display font-bold text-[clamp(2rem,4.4vw,3.25rem)] leading-[1.1] text-charcoal max-w-lg">
-              How ready do you feel for the road?
-            </h1>
-            <p className="mt-6 max-w-md text-base md:text-lg leading-relaxed text-charcoal/70">
-              Take a few minutes to explore everyday driving situations and
-              see where you feel confident and where a little more practice
-              might help.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-5">
-              <Button href="#confidence-check" variant="warm-primary">
-                Let&rsquo;s Get Started
-              </Button>
-              <a
-                href="#how-it-works"
-                className="font-warm-display text-sm font-semibold text-charcoal/70 hover:text-green transition-colors"
-              >
-                How It Works
-              </a>
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.1} className="relative">
-            <div className="relative h-64 md:h-80 lg:h-[26rem] rounded-[2rem] overflow-hidden">
-              <ParallaxImage
-                src={images.instructorTestPrep.src}
-                alt={images.instructorTestPrep.alt}
-                className="h-full w-full"
-                priority
-                strength={22}
-                sizes="(min-width: 1024px) 50vw, 100vw"
-              />
-            </div>
-            <div className="absolute -bottom-6 left-4 md:left-8 max-w-[15rem] rounded-2xl bg-cream px-5 py-4 shadow-[0_18px_40px_-16px_rgba(48,54,48,0.35)] -rotate-2">
-              <p className="font-warm-display text-sm font-semibold text-charcoal leading-snug">
-                Every driver learns at their own pace.
-              </p>
-            </div>
-          </Reveal>
-        </Container>
-      </section>
+      <PageHero
+        image={images.instructorTestPrep}
+        note="Every driver learns at their own pace."
+        minHeight="lg:min-h-[66vh]"
+        decoration={
+          <div
+            className="pointer-events-none absolute -left-20 top-10 h-64 w-64 rounded-full bg-sunshine/35 blur-3xl hidden lg:block"
+            aria-hidden="true"
+          />
+        }
+      >
+        <Reveal>
+          <p className="font-warm-display text-xs font-semibold tracking-[0.15em] text-green-deep uppercase">
+            Your driving journey starts here
+          </p>
+          <h1 className="mt-3 font-warm-display font-bold text-[clamp(2rem,4.4vw,3.25rem)] leading-[1.1] text-charcoal max-w-lg">
+            How ready do you feel for the road?
+          </h1>
+          <p className="mt-6 max-w-md text-base md:text-lg leading-relaxed text-charcoal/70">
+            Take a few minutes to explore everyday driving situations and
+            see where you feel confident and where a little more practice
+            might help.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-5">
+            <Button href="#confidence-check" variant="warm-primary">
+              Let&rsquo;s Get Started
+            </Button>
+            <a
+              href="#how-it-works"
+              className="font-warm-display text-sm font-semibold text-charcoal/70 hover:text-green transition-colors"
+            >
+              How It Works
+            </a>
+          </div>
+        </Reveal>
+      </PageHero>
 
       {/* How it works */}
       <div id="how-it-works">

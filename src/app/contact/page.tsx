@@ -4,6 +4,7 @@ import Container from "@/components/Container";
 import Reveal from "@/components/Reveal";
 import { Button } from "@/components/Button";
 import ParallaxImage from "@/components/ParallaxImage";
+import PageHero from "@/components/PageHero";
 import EnquiryForm from "@/components/EnquiryForm";
 import { business } from "@/lib/business";
 import { images } from "@/lib/images";
@@ -21,30 +22,22 @@ const mapQuery = encodeURIComponent(
 export default function ContactPage() {
   return (
     <>
-      {/* Hero — compact */}
-      <section className="relative overflow-hidden bg-cream">
-        <Container className="relative grid gap-10 pt-14 pb-10 md:pt-20 md:pb-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-          <Reveal>
-            <h1 className="font-warm-display font-bold text-[clamp(1.9rem,4vw,2.9rem)] leading-[1.1] text-charcoal max-w-md">
-              Let&rsquo;s get you on the road.
-            </h1>
-            <p className="mt-5 max-w-md text-base md:text-lg leading-relaxed text-charcoal/70">
-              Have a question about driving lessons? Not sure where to
-              start? We&rsquo;d love to help you find the right next step.
-            </p>
-          </Reveal>
-          <Reveal delay={0.08} className="relative h-44 md:h-56 rounded-[2rem] overflow-hidden">
-            <ParallaxImage
-              src={images.instructorTestPrep.src}
-              alt={images.instructorTestPrep.alt}
-              className="h-full w-full"
-              priority
-              strength={16}
-              sizes="(min-width: 1024px) 45vw, 100vw"
-            />
-          </Reveal>
-        </Container>
-      </section>
+      {/* Hero — deliberately compact */}
+      <PageHero
+        image={images.instructorTestPrep}
+        minHeight="lg:min-h-[42vh]"
+        mobileImageHeight="h-[30vh] sm:h-[34vh]"
+      >
+        <Reveal>
+          <h1 className="font-warm-display font-bold text-[clamp(1.9rem,4vw,2.9rem)] leading-[1.1] text-charcoal max-w-md">
+            Let&rsquo;s get you on the road.
+          </h1>
+          <p className="mt-5 max-w-md text-base md:text-lg leading-relaxed text-charcoal/70">
+            Have a question about driving lessons? Not sure where to
+            start? We&rsquo;d love to help you find the right next step.
+          </p>
+        </Reveal>
+      </PageHero>
 
       {/* Say hello / send an enquiry */}
       <section className="bg-cream-soft">
