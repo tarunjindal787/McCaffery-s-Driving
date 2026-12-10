@@ -26,17 +26,17 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-line-on-cream bg-cream/95 backdrop-blur-md">
-      <div className="mx-auto grid max-w-[1400px] grid-cols-2 items-center gap-4 px-6 py-4 md:px-10 lg:grid-cols-3">
+      <div className="mx-auto grid max-w-[1400px] grid-cols-2 items-center gap-4 px-6 py-4 md:px-10 lg:grid-cols-[auto_1fr_auto]">
         <Link
           href="/"
-          className="justify-self-start font-warm-display font-bold text-lg text-charcoal"
+          className="justify-self-start shrink-0 whitespace-nowrap font-warm-display font-bold text-lg text-charcoal"
           onClick={() => setOpen(false)}
         >
           McCaffery&rsquo;s
           <span className="text-green">.</span>
         </Link>
 
-        <nav className="hidden lg:flex items-center justify-self-center gap-7">
+        <nav className="hidden lg:flex items-center justify-self-center gap-4 lg:gap-6">
           {nav
             .filter((item) => item.href !== "/")
             .map((item) => {
@@ -46,7 +46,7 @@ export default function Navbar() {
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`relative font-warm-display text-sm font-medium transition-colors ${
+                  className={`relative shrink-0 whitespace-nowrap font-warm-display text-sm font-medium transition-colors ${
                     active ? "text-green" : "text-charcoal/75 hover:text-green"
                   }`}
                 >
@@ -59,15 +59,15 @@ export default function Navbar() {
             })}
         </nav>
 
-        <div className="hidden lg:flex items-center justify-self-end gap-4">
+        <div className="hidden lg:flex shrink-0 items-center justify-self-end gap-4">
           <a
             href={business.phoneHref}
-            className="inline-flex items-center gap-2 font-warm-display text-sm font-semibold text-charcoal/85 hover:text-green transition-colors"
+            className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap font-warm-display text-sm font-semibold text-charcoal/85 hover:text-green transition-colors"
           >
             <Phone size={15} strokeWidth={2.25} />
             {business.phone}
           </a>
-          <Button href="/book-a-lesson" variant="warm-primary" className="px-5 py-2.5 text-[0.85rem]">
+          <Button href="/book-a-lesson" variant="warm-primary" className="shrink-0 whitespace-nowrap px-5 py-2.5 text-[0.85rem]">
             Book a Lesson
           </Button>
         </div>

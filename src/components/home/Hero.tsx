@@ -1,7 +1,9 @@
+import { CheckCircle2 } from "lucide-react";
 import Container from "@/components/Container";
 import { Button } from "@/components/Button";
 import ParallaxImage from "@/components/ParallaxImage";
 import AnimatedHeadline from "@/components/AnimatedHeadline";
+import QuickStartPicker from "./QuickStartPicker";
 import { images } from "@/lib/images";
 
 function HeroNote({ className = "" }: { className?: string }) {
@@ -9,8 +11,12 @@ function HeroNote({ className = "" }: { className?: string }) {
     <div
       className={`max-w-[15rem] rounded-2xl bg-cream px-5 py-4 shadow-[0_18px_40px_-16px_rgba(48,54,48,0.35)] -rotate-2 ${className}`}
     >
-      <p className="font-warm-display text-sm font-semibold text-charcoal leading-snug">
-        Every confident driver starts somewhere.
+      <div className="flex items-center gap-2">
+        <CheckCircle2 size={16} strokeWidth={2.25} className="flex-none text-green" />
+        <p className="font-warm-display text-sm font-semibold text-charcoal">Licence Day</p>
+      </div>
+      <p className="mt-1 text-xs leading-snug text-charcoal/60">
+        Your first solo drive starts here.
       </p>
     </div>
   );
@@ -67,25 +73,27 @@ export default function Hero() {
             lines={[
               "Your road to confidence",
               <span key="accent" className="text-green">
-                starts with one happy lesson.
+                ends at your first solo drive.
               </span>,
             ]}
           />
 
           <p className="mt-6 max-w-md text-base md:text-lg leading-relaxed text-charcoal/70">
-            First time behind the wheel or getting ready for your test?
-            We&rsquo;re here to make learning feel easier, calmer and more
-            enjoyable.
+            Whether this is your very first lesson or you&rsquo;re almost
+            ready for your test, every step brings you closer to driving
+            on your own, calm and ready.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <Button href="/book-a-lesson" variant="warm-primary" data-cta="hero-primary">
               Book Your First Lesson
             </Button>
-            <Button href="/about" variant="warm-outline">
-              Meet Your Driving School
+            <Button href="/drive-ready" variant="warm-outline">
+              Explore Drive Ready
             </Button>
           </div>
+
+          <QuickStartPicker />
         </div>
       </Container>
     </section>
