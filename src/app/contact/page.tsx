@@ -156,10 +156,10 @@ export default function ContactPage() {
       </section>
 
       {/* Final CTA */}
-      <section className="bg-cream-soft">
+      <section className="bg-charcoal">
         <Container className="py-16 md:py-20 text-center">
           <Reveal>
-            <h2 className="font-warm-display font-bold text-3xl md:text-4xl text-charcoal max-w-xl mx-auto">
+            <h2 className="font-warm-display font-bold text-3xl md:text-4xl text-cream max-w-xl mx-auto">
               Your driving journey can start with a simple hello.
             </h2>
             <div className="mt-8">

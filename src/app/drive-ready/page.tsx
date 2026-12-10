@@ -84,13 +84,13 @@ export default function DriveReadyPage() {
       </div>
 
       {/* Confidence check */}
-      <section id="confidence-check" className="bg-cream-soft">
+      <section id="confidence-check" className="bg-charcoal">
         <Container className="py-20 md:py-24">
           <Reveal className="mb-10 max-w-xl">
-            <h2 className="font-warm-display font-bold text-3xl md:text-4xl leading-[1.1] text-charcoal">
+            <h2 className="font-warm-display font-bold text-3xl md:text-4xl leading-[1.1] text-cream">
               Let&rsquo;s see how comfortable you feel.
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-charcoal/65">
+            <p className="mt-4 text-base leading-relaxed text-cream/65">
               Five honest questions, no wrong answers — just a clearer idea
               of where to start. Take your time.
             </p>
@@ -120,13 +120,13 @@ export default function DriveReadyPage() {
       </section>
 
       {/* Progress preview */}
-      <section className="bg-cream-soft">
+      <section className="bg-charcoal">
         <Container className="py-20 md:py-24">
           <Reveal className="mb-10 max-w-xl">
-            <h2 className="font-warm-display font-bold text-3xl md:text-4xl leading-[1.1] text-charcoal">
+            <h2 className="font-warm-display font-bold text-3xl md:text-4xl leading-[1.1] text-cream">
               My Driving Progress.
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-charcoal/65">
+            <p className="mt-4 text-base leading-relaxed text-cream/65">
               Once you&rsquo;re booked in, this is where you&rsquo;ll track
               real lessons. Here&rsquo;s a preview with sample data.
             </p>

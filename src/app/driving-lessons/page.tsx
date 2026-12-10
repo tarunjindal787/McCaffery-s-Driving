@@ -75,7 +75,7 @@ export default function DrivingLessonsPage() {
 
       <div id="lessons">
         {/* Featured service — large, image-led */}
-        <section className="bg-cream-soft">
+        <section className="bg-charcoal">
           <Container className="py-20 md:py-24">
             <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
               <Reveal className="relative h-64 md:h-96 lg:h-[28rem] rounded-[2rem] overflow-hidden">
@@ -88,19 +88,19 @@ export default function DrivingLessonsPage() {
                 />
               </Reveal>
               <Reveal delay={0.08}>
-                <h2 className="font-warm-display font-bold text-3xl md:text-4xl text-charcoal">
+                <h2 className="font-warm-display font-bold text-3xl md:text-4xl text-cream">
                   {featured.name}
                 </h2>
-                <p className="mt-3 max-w-md text-base leading-relaxed text-charcoal/65">
+                <p className="mt-3 max-w-md text-base leading-relaxed text-cream/65">
                   {featured.summary}
                 </p>
-                <p className="mt-4 font-warm-display font-semibold text-green-deep">
+                <p className="mt-4 font-warm-display font-semibold text-sunshine">
                   Best for: {featured.forWho}
                 </p>
-                <ul className="mt-6 space-y-3 border-t border-line-on-cream pt-6">
+                <ul className="mt-6 space-y-3 border-t border-line-on-charcoal pt-6">
                   {featured.benefits.map((b) => (
-                    <li key={b} className="flex gap-3 text-sm leading-relaxed text-charcoal/70">
-                      <Check size={16} strokeWidth={2.5} className="mt-0.5 flex-none text-green" />
+                    <li key={b} className="flex gap-3 text-sm leading-relaxed text-cream/75">
+                      <Check size={16} strokeWidth={2.5} className="mt-0.5 flex-none text-sunshine" />
                       {b}
                     </li>
                   ))}
@@ -199,7 +199,7 @@ export default function DrivingLessonsPage() {
       </div>
 
       {/* Nervous driver section */}
-      <section className="bg-cream">
+      <section className="bg-charcoal">
         <Container className="py-20 md:py-24 grid gap-12 lg:grid-cols-2 lg:items-center">
           <Reveal className="relative h-64 md:h-80 rounded-[2rem] overflow-hidden lg:order-2">
             <ParallaxImage
@@ -211,10 +211,10 @@ export default function DrivingLessonsPage() {
             />
           </Reveal>
           <Reveal>
-            <h2 className="font-warm-display font-bold text-3xl md:text-4xl text-charcoal max-w-md">
+            <h2 className="font-warm-display font-bold text-3xl md:text-4xl text-cream max-w-md">
               It&rsquo;s okay if driving doesn&rsquo;t feel easy yet.
             </h2>
-            <p className="mt-5 max-w-md text-base leading-relaxed text-charcoal/65">
+            <p className="mt-5 max-w-md text-base leading-relaxed text-cream/65">
               Most learners feel unsure at some point — that&rsquo;s normal, not a
               sign you&rsquo;re behind. Patient guidance and steady practice are
               what actually build comfort behind the wheel, lesson by lesson,

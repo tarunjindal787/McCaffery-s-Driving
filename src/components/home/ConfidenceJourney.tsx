@@ -20,13 +20,13 @@ const stages = [
 
 export default function ConfidenceJourney() {
   return (
-    <section className="bg-cream">
+    <section className="bg-charcoal">
       <Container className="py-20 md:py-28">
         <Reveal className="mb-12 max-w-xl">
-          <h2 className="font-warm-display font-bold text-3xl md:text-4xl leading-[1.1] text-charcoal">
+          <h2 className="font-warm-display font-bold text-3xl md:text-4xl leading-[1.1] text-cream">
             Every confident driver covers this same ground.
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-charcoal/65">
+          <p className="mt-4 text-base leading-relaxed text-cream/65">
             Lessons build the same way for everyone — starting quiet, and
             getting busier only once it feels right.
           </p>

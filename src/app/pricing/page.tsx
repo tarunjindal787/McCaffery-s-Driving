@@ -105,7 +105,7 @@ export default function PricingPage() {
         </Reveal>
       </PageHero>
 
-      <section className="bg-cream-soft">
+      <section className="bg-charcoal">
         <Container className="py-20 md:py-24">
           <div className="grid gap-6 md:grid-cols-3">
             {packages.map((p, i) => (
@@ -136,10 +136,10 @@ export default function PricingPage() {
           </div>
 
           <Reveal delay={0.2} className="mt-10 max-w-xl">
-            <p className="text-sm leading-relaxed text-charcoal/55">
+            <p className="text-sm leading-relaxed text-cream/60">
               Lesson duration and exact package inclusions are confirmed when
               you enquire or call{" "}
-              <a href={business.phoneHref} className="text-green-deep font-semibold">
+              <a href={business.phoneHref} className="text-sunshine font-semibold">
                 {business.phone}
               </a>
               .
@@ -150,29 +150,29 @@ export default function PricingPage() {
 
       <JourneySteps heading="What to expect." steps={steps} />
 
-      <section className="bg-cream-soft">
+      <section className="bg-charcoal">
         <Container className="py-20 md:py-24 grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
           <Reveal>
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-sunshine/50 text-charcoal">
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-sunshine/60 text-charcoal">
               <MessageCircleQuestion size={22} strokeWidth={1.75} />
             </div>
-            <h2 className="mt-5 font-warm-display font-bold text-3xl md:text-4xl leading-[1.1] text-charcoal">
+            <h2 className="mt-5 font-warm-display font-bold text-3xl md:text-4xl leading-[1.1] text-cream">
               Pricing questions, answered plainly.
             </h2>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-charcoal/60">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-cream/60">
               No pricing games, just straight answers. Anything else, give
               us a call.
             </p>
             <a
               href={business.phoneHref}
-              className="mt-5 inline-flex items-center gap-2 font-warm-display text-sm font-semibold text-green-deep"
+              className="mt-5 inline-flex items-center gap-2 font-warm-display text-sm font-semibold text-sunshine"
             >
               <Phone size={15} strokeWidth={2.25} />
               {business.phone}
             </a>
           </Reveal>
           <Reveal delay={0.08}>
-            <FaqAccordion items={pricingFaqs} tone="warm" />
+            <FaqAccordion items={pricingFaqs} tone="warm-dark" />
           </Reveal>
         </Container>
       </section>

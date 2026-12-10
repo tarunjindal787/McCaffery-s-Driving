@@ -39,7 +39,7 @@ export default function AboutPage() {
       </PageHero>
 
       {/* Meet the people behind the lessons */}
-      <section className="bg-cream-soft">
+      <section className="bg-charcoal">
         <Container className="py-20 md:py-24 grid gap-12 lg:grid-cols-2 lg:items-center">
           <Reveal className="relative h-72 md:h-96 rounded-[2rem] overflow-hidden">
             <ParallaxImage
@@ -51,16 +51,16 @@ export default function AboutPage() {
             />
           </Reveal>
           <Reveal delay={0.08}>
-            <h2 className="font-warm-display font-bold text-3xl md:text-4xl text-charcoal max-w-md">
+            <h2 className="font-warm-display font-bold text-3xl md:text-4xl text-cream max-w-md">
               Meet the people behind the lessons.
             </h2>
-            <p className="mt-5 max-w-md text-base leading-relaxed text-charcoal/65">
+            <p className="mt-5 max-w-md text-base leading-relaxed text-cream/65">
               Every lesson here is one-on-one, led by someone who&rsquo;d
               rather you actually understood a roundabout than just
               memorised your way past one. The goal is a friendly, relaxed
               car — not a classroom on wheels.
             </p>
-            <div className="mt-7 rounded-2xl border border-dashed border-charcoal/20 p-6 text-sm text-charcoal/50">
+            <div className="mt-7 rounded-2xl border border-dashed border-cream/25 p-6 text-sm text-cream/50">
               Real instructor &amp; vehicle photos go here once supplied —
               this section is built to drop them straight in.
             </div>

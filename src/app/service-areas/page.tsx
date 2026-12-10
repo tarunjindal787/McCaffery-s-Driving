@@ -119,7 +119,7 @@ export default function ServiceAreasPage() {
       </section>
 
       {/* Lower Mountains — tall portrait panel */}
-      <section id="lower-mountains" className="bg-cream-soft">
+      <section id="lower-mountains" className="bg-charcoal">
         <Container className="py-20 md:py-24">
           <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
             <Reveal className="relative h-72 md:h-[32rem] rounded-[2rem] overflow-hidden">
@@ -132,14 +132,14 @@ export default function ServiceAreasPage() {
               />
             </Reveal>
             <Reveal delay={0.08}>
-              <h2 className="font-warm-display font-bold text-3xl md:text-4xl text-charcoal">Lower Mountains</h2>
-              <p className="mt-5 max-w-md text-base leading-relaxed text-charcoal/65">
+              <h2 className="font-warm-display font-bold text-3xl md:text-4xl text-cream">Lower Mountains</h2>
+              <p className="mt-5 max-w-md text-base leading-relaxed text-cream/65">
                 Hillier roads and tighter bends for learners ready to build
                 on flat-road confidence, including the kind of elevation
                 changes a licence test can include.
               </p>
               <div className="mt-7">
-                <Button href="/contact" variant="warm-outline">
+                <Button href="/contact" variant="warm-outline-on-photo">
                   Enquire about Lower Mountains lessons
                 </Button>
               </div>

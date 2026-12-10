@@ -31,13 +31,13 @@ const approach = [
 
 export default function RealTrust() {
   return (
-    <section className="bg-cream">
+    <section className="bg-charcoal">
       <Container className="py-20 md:py-28">
         <Reveal className="mb-14 max-w-xl">
-          <h2 className="font-warm-display font-bold text-3xl md:text-4xl lg:text-[2.75rem] leading-[1.1] text-charcoal">
+          <h2 className="font-warm-display font-bold text-3xl md:text-4xl lg:text-[2.75rem] leading-[1.1] text-cream">
             Good lessons make a difference.
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-charcoal/60">
+          <p className="mt-4 text-base leading-relaxed text-cream/60">
             We don&rsquo;t have a wall of reviews to show you yet &mdash; here&rsquo;s
             what we can tell you honestly about how we teach.
           </p>
@@ -48,8 +48,8 @@ export default function RealTrust() {
             <Reveal key={a.title} delay={i * 0.06} className="flex gap-4">
               <span className={`mt-1.5 h-2.5 w-2.5 flex-none rounded-full ${a.tint}`} aria-hidden="true" />
               <div>
-                <p className="font-warm-display font-bold text-2xl text-charcoal">{a.title}</p>
-                <p className="mt-1.5 text-sm leading-relaxed text-charcoal/65 max-w-sm">
+                <p className="font-warm-display font-bold text-2xl text-cream">{a.title}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-cream/65 max-w-sm">
                   {a.detail}
                 </p>
               </div>

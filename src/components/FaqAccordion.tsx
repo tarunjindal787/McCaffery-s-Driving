@@ -9,16 +9,24 @@ export default function FaqAccordion({
   tone = "dark",
 }: {
   items: Faq[];
-  tone?: "dark" | "light" | "warm";
+  tone?: "dark" | "light" | "warm" | "warm-dark";
 }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
+  const isWarm = tone === "warm" || tone === "warm-dark";
+
   const border =
-    tone === "dark" ? "border-line-on-dark" : tone === "warm" ? "border-line-on-cream" : "border-line-on-light";
-  const heading = tone === "dark" ? "text-paper" : tone === "warm" ? "text-charcoal" : "text-navy";
-  const body = tone === "dark" ? "text-paper/65" : tone === "warm" ? "text-charcoal/65" : "text-navy/60";
-  const font = tone === "warm" ? "font-warm-display" : "font-display";
-  const accent = tone === "warm" ? "text-green" : "text-lime";
+    tone === "dark"
+      ? "border-line-on-dark"
+      : tone === "warm"
+        ? "border-line-on-cream"
+        : tone === "warm-dark"
+          ? "border-line-on-charcoal"
+          : "border-line-on-light";
+  const heading = tone === "dark" ? "text-paper" : tone === "warm" ? "text-charcoal" : tone === "warm-dark" ? "text-cream" : "text-navy";
+  const body = tone === "dark" ? "text-paper/65" : tone === "warm" ? "text-charcoal/65" : tone === "warm-dark" ? "text-cream/65" : "text-navy/60";
+  const font = isWarm ? "font-warm-display" : "font-display";
+  const accent = tone === "warm" ? "text-green" : tone === "warm-dark" ? "text-sunshine" : "text-lime";
 
   return (
     <div className={`border-t ${border}`}>
