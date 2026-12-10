@@ -14,6 +14,20 @@
   --metal-dim: #4d525c;
   --line-on-dark: rgba(250, 250, 248, 0.12);
   --line-on-light: rgba(11, 18, 32, 0.12);
+
+  /* "Warm" palette — Phase 1 creative direction. Additive: the tokens above
+     stay untouched so every page outside the homepage renders exactly as
+     before until they're redesigned in a later phase. */
+  --cream: #faf9f5;
+  --cream-soft: #f3f0e8;
+  --green: #668c63;
+  --green-deep: #51704e;
+  --sky: #b9d9e8;
+  --sunshine: #f4d77c;
+  --charcoal: #303630;
+  --charcoal-soft: #4a524a;
+  --line-on-cream: rgba(48, 54, 48, 0.12);
+  --line-on-charcoal: rgba(250, 249, 245, 0.14);
 }
 
 @theme inline {
@@ -30,8 +44,20 @@
   --color-line-on-dark: var(--line-on-dark);
   --color-line-on-light: var(--line-on-light);
 
+  --color-cream: var(--cream);
+  --color-cream-soft: var(--cream-soft);
+  --color-green: var(--green);
+  --color-green-deep: var(--green-deep);
+  --color-sky: var(--sky);
+  --color-sunshine: var(--sunshine);
+  --color-charcoal: var(--charcoal);
+  --color-charcoal-soft: var(--charcoal-soft);
+  --color-line-on-cream: var(--line-on-cream);
+  --color-line-on-charcoal: var(--line-on-charcoal);
+
   --font-display: var(--font-display-raw);
   --font-body: var(--font-body-raw);
+  --font-warm-display: var(--font-warm-display-raw);
 }
 
 html {
@@ -50,6 +76,14 @@ h4,
 .font-display {
   font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
   letter-spacing: -0.01em;
+}
+
+/* Homepage-only warm display face (Quicksand). Scoped to this class rather
+   than the bare h1-h4 rule above so every other route keeps Unbounded until
+   it gets its own warm-direction pass. */
+.font-warm-display {
+  font-family: var(--font-warm-display), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0;
 }
 
 ::selection {

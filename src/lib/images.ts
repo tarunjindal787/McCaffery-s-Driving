@@ -33,4 +33,19 @@ export const images = {
     alt: "Close-up of hands on the steering wheel while driving at dusk",
     credit: "Unsplash",
   },
+  joyfulDrive: {
+    src: unsplash("photo-1760068670115-6d4e415b0c7a", 1600),
+    alt: "A young woman smiling and looking out of her car window on a sunny day",
+    credit: "Leonardo Iribe",
+  },
+  instructorTestPrep: {
+    src: unsplash("photo-1630406144797-821be1f35d75", 1600),
+    alt: "A driving instructor talks a learner through test-day preparation beside their car",
+    credit: "Bas Peperzak",
+  },
+  countryRoadSunset: {
+    src: unsplash("photo-1744235558478-da9b5ed73c7f", 1600),
+    alt: "A quiet country road in South Australia under a warm golden sunset sky",
+    credit: "Neon Wang",
+  },
 } as const;

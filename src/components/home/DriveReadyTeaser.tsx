@@ -55,31 +55,32 @@ const scenarios = [
 
 export default function DriveReadyTeaser() {
   return (
-    <section className="relative overflow-hidden bg-graphite">
+    <section className="relative overflow-hidden bg-charcoal">
       <div
-        className="pointer-events-none absolute -right-32 -top-32 h-[520px] w-[520px] rounded-full opacity-20 blur-3xl"
-        style={{ background: "radial-gradient(circle, #c6ff3d, transparent 70%)" }}
+        className="pointer-events-none absolute -right-32 -top-32 h-[480px] w-[480px] rounded-full opacity-25 blur-3xl"
+        style={{ background: "radial-gradient(circle, #b9d9e8, transparent 70%)" }}
       />
-      <Container className="relative py-24">
+      <Container className="relative py-20 md:py-24">
         <Reveal>
-          <h2 className="font-display font-bold text-4xl md:text-5xl lg:text-6xl leading-[1.02] text-paper max-w-2xl">
-            Meet McCaffery&rsquo;s{" "}
-            <span className="text-lime">Drive Ready.</span>
+          <p className="font-warm-display font-semibold text-sunshine">
+            Meet Drive Ready
+          </p>
+          <h2 className="mt-3 font-warm-display font-bold text-3xl md:text-4xl lg:text-[2.75rem] leading-[1.1] text-cream max-w-xl">
+            Get a little more comfortable before you even start.
           </h2>
-          <p className="mt-6 max-w-lg text-lg leading-relaxed text-paper/65">
-            Step through real driving scenarios in an interactive 3D
-            experience, take a two-minute confidence check, and get a
-            personalised lesson pathway &mdash; before you ever speak to an
-            instructor.
+          <p className="mt-5 max-w-lg text-base md:text-lg leading-relaxed text-cream/65">
+            A friendly, interactive way to walk through the everyday driving
+            moments learners ask about most &mdash; at your own pace, before
+            you ever speak to an instructor.
           </p>
         </Reveal>
 
-        <Reveal delay={0.1} className="mt-12 border-t border-line-on-dark pt-10">
-          <div className="flex flex-wrap gap-x-10 gap-y-8">
+        <Reveal delay={0.1} className="mt-10 border-t border-line-on-charcoal pt-8">
+          <div className="flex flex-wrap gap-x-8 gap-y-6">
             {scenarios.map((s) => (
               <div key={s.label} className="flex items-center gap-3">
-                <span className="text-lime">{s.icon}</span>
-                <span className="font-display text-base font-semibold text-paper">
+                <span className="text-sky">{s.icon}</span>
+                <span className="font-warm-display text-base font-semibold text-cream">
                   {s.label}
                 </span>
               </div>
@@ -87,9 +88,9 @@ export default function DriveReadyTeaser() {
           </div>
         </Reveal>
 
-        <Reveal delay={0.16} className="mt-12">
-          <Button href="/drive-ready" variant="primary">
-            Enter Drive Ready
+        <Reveal delay={0.16} className="mt-10">
+          <Button href="/drive-ready" variant="warm-primary">
+            Explore Drive Ready
           </Button>
         </Reveal>
       </Container>

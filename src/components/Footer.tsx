@@ -12,20 +12,20 @@ function FacebookMark() {
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line-on-dark bg-navy-deep">
+    <footer className="border-t border-line-on-charcoal bg-charcoal">
       <div className="mx-auto max-w-[1400px] px-6 md:px-10 py-16 grid gap-12 md:grid-cols-[1.3fr_1fr_1fr]">
         <div>
-          <p className="font-display font-extrabold text-2xl text-paper">
-            McCaffery&rsquo;s<span className="text-lime">.</span>
+          <p className="font-warm-display font-bold text-2xl text-cream">
+            McCaffery&rsquo;s<span className="text-sunshine">.</span>
           </p>
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-metal">
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-cream/60">
             Learn with confidence. Real-world driving lessons across Emu
             Plains, Penrith and the Lower Mountains, NSW.
           </p>
           <div className="mt-6 flex gap-4 text-sm">
             <a
               href={business.phoneHref}
-              className="inline-flex items-center gap-2 text-paper/90 font-semibold hover:text-lime"
+              className="inline-flex items-center gap-2 text-cream/90 font-semibold hover:text-sunshine"
             >
               <Phone size={15} strokeWidth={2.25} />
               {business.phone}
@@ -34,7 +34,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <p className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-metal mb-5">
+          <p className="font-warm-display text-xs font-semibold uppercase tracking-[0.2em] text-cream/50 mb-5">
             Site
           </p>
           <ul className="space-y-3 text-sm">
@@ -42,7 +42,7 @@ export default function Footer() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="text-paper/75 hover:text-lime transition-colors"
+                  className="text-cream/75 hover:text-sunshine transition-colors"
                 >
                   {item.label}
                 </Link>
@@ -51,7 +51,7 @@ export default function Footer() {
             <li>
               <Link
                 href="/book-a-lesson"
-                className="text-paper/75 hover:text-lime transition-colors"
+                className="text-cream/75 hover:text-sunshine transition-colors"
               >
                 Book a Lesson
               </Link>
@@ -60,11 +60,11 @@ export default function Footer() {
         </div>
 
         <div>
-          <p className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-metal mb-5">
+          <p className="font-warm-display text-xs font-semibold uppercase tracking-[0.2em] text-cream/50 mb-5">
             Find us
           </p>
-          <p className="flex gap-2 text-sm text-paper/75 leading-relaxed">
-            <MapPin size={16} strokeWidth={2} className="mt-0.5 flex-none text-metal" />
+          <p className="flex gap-2 text-sm text-cream/75 leading-relaxed">
+            <MapPin size={16} strokeWidth={2} className="mt-0.5 flex-none text-cream/50" />
             <span>
               {business.address.street}
               <br />
@@ -76,7 +76,7 @@ export default function Footer() {
             href={business.facebook}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 inline-flex items-center gap-2 text-sm text-paper/75 hover:text-lime transition-colors"
+            className="mt-4 inline-flex items-center gap-2 text-sm text-cream/75 hover:text-sunshine transition-colors"
           >
             <FacebookMark />
             Facebook
@@ -84,9 +84,9 @@ export default function Footer() {
           </a>
         </div>
       </div>
-      <div className="border-t border-line-on-dark py-6">
+      <div className="border-t border-line-on-charcoal py-6">
         <div className="mx-auto max-w-[1400px] px-6 md:px-10 flex flex-wrap items-center justify-between gap-4">
-          <p className="text-xs text-metal-dim">
+          <p className="text-xs text-cream/40">
             &copy; 2026 McCaffery&rsquo;s Driving School. All rights reserved.
           </p>
           <div className="flex gap-6 text-xs">
@@ -94,7 +94,7 @@ export default function Footer() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-metal-dim hover:text-lime transition-colors"
+                className="text-cream/40 hover:text-sunshine transition-colors"
               >
                 {item.label}
               </Link>

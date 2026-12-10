@@ -9,13 +9,16 @@ export default function FaqAccordion({
   tone = "dark",
 }: {
   items: Faq[];
-  tone?: "dark" | "light";
+  tone?: "dark" | "light" | "warm";
 }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
-  const border = tone === "dark" ? "border-line-on-dark" : "border-line-on-light";
-  const heading = tone === "dark" ? "text-paper" : "text-navy";
-  const body = tone === "dark" ? "text-paper/65" : "text-navy/60";
+  const border =
+    tone === "dark" ? "border-line-on-dark" : tone === "warm" ? "border-line-on-cream" : "border-line-on-light";
+  const heading = tone === "dark" ? "text-paper" : tone === "warm" ? "text-charcoal" : "text-navy";
+  const body = tone === "dark" ? "text-paper/65" : tone === "warm" ? "text-charcoal/65" : "text-navy/60";
+  const font = tone === "warm" ? "font-warm-display" : "font-display";
+  const accent = tone === "warm" ? "text-green" : "text-lime";
 
   return (
     <div className={`border-t ${border}`}>
@@ -29,14 +32,14 @@ export default function FaqAccordion({
               aria-expanded={open}
               className="flex w-full items-center justify-between gap-6 py-6 text-left"
             >
-              <span className={`font-display font-semibold text-lg ${heading}`}>
+              <span className={`${font} font-semibold text-lg ${heading}`}>
                 {item.question}
               </span>
               <Plus
                 size={18}
                 strokeWidth={2.25}
                 aria-hidden="true"
-                className={`flex-none text-lime transition-transform duration-200 ${open ? "rotate-45" : ""}`}
+                className={`flex-none ${accent} transition-transform duration-200 ${open ? "rotate-45" : ""}`}
               />
             </button>
             {open ? (

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Unbounded, Inter } from "next/font/google";
+import { Unbounded, Inter, Quicksand } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MobileCtaBar from "@/components/MobileCtaBar";
@@ -15,6 +15,15 @@ const display = Unbounded({
 const body = Inter({
   variable: "--font-body-raw",
   subsets: ["latin"],
+});
+
+// Friendlier, rounded display face used only on the homepage's new "warm
+// direction" sections (see .font-warm-display in globals.css) — loaded
+// alongside Unbounded rather than replacing it, so other routes are unaffected.
+const warmDisplay = Quicksand({
+  variable: "--font-warm-display-raw",
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
 });
 
 const title =
@@ -55,7 +64,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${display.variable} ${body.variable} h-full antialiased`}
+      className={`${display.variable} ${body.variable} ${warmDisplay.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-navy text-paper pb-20 lg:pb-0">
         <script

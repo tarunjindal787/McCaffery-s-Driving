@@ -119,27 +119,27 @@ export type Faq = { question: string; answer: string };
 
 export const faqs: Faq[] = [
   {
-    question: "Which suburbs do you cover?",
+    question: "Which areas do you cover?",
     answer:
       "We're based in Emu Plains and teach across Emu Plains, Penrith and the Lower Mountains. Get in touch if you're just outside these areas — we may still be able to help.",
   },
   {
-    question: "Do you offer pickup and drop-off?",
+    question: "Do you teach complete beginners?",
     answer:
-      "Pickup arrangements depend on your location — let us know your suburb when you enquire and we'll confirm what's possible for you.",
+      "Yes — Beginner Driving Lessons are one of our core lesson types, built for first-time learners starting from the basics, paced to your comfort rather than a fixed script.",
   },
   {
-    question: "How many lessons will I need?",
-    answer:
-      "It depends entirely on your starting point and goals. Try the Drive Ready confidence check for a personalised starting estimate, or ask us directly when you enquire.",
-  },
-  {
-    question: "I'm a nervous driver — can you still help?",
+    question: "Can you help nervous drivers?",
     answer:
       "Yes. Confidence-building is one of our core lesson types, taught at a pace that respects where you're starting from, not where a syllabus assumes you should be.",
   },
   {
-    question: "What does a lesson cost?",
+    question: "How many lessons might I need?",
+    answer:
+      "It depends entirely on your starting point and goals. Try the Drive Ready confidence check for a personalised starting estimate, or ask us directly when you enquire.",
+  },
+  {
+    question: "What do lessons cost?",
     answer:
       "Contact us for current lesson pricing — rates depend on lesson type and package. See our Pricing page for the package structure.",
   },

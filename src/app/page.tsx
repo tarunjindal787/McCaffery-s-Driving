@@ -1,27 +1,25 @@
 import Hero from "@/components/home/Hero";
 import TrustStrip from "@/components/home/TrustStrip";
-import DriveReadyTeaser from "@/components/home/DriveReadyTeaser";
+import UnderstandCustomer from "@/components/home/UnderstandCustomer";
 import LessonsOverview from "@/components/home/LessonsOverview";
-import WhyUs from "@/components/home/WhyUs";
-import ImageDivider from "@/components/home/ImageDivider";
-import LearningJourney from "@/components/home/LearningJourney";
-import ServiceAreaTeaser from "@/components/home/ServiceAreaTeaser";
-import Testimonials from "@/components/home/Testimonials";
+import HowItWorks from "@/components/home/HowItWorks";
+import DriveReadyTeaser from "@/components/home/DriveReadyTeaser";
+import LocalConnection from "@/components/home/LocalConnection";
+import RealTrust from "@/components/home/RealTrust";
 import Faq from "@/components/home/Faq";
-import FinalCta from "@/components/FinalCta";
+import FinalCta from "@/components/home/FinalCta";
 
 export default function Home() {
   return (
     <>
       <Hero />
       <TrustStrip />
-      <DriveReadyTeaser />
+      <UnderstandCustomer />
       <LessonsOverview />
-      <WhyUs />
-      <ImageDivider />
-      <LearningJourney />
-      <ServiceAreaTeaser />
-      <Testimonials />
+      <HowItWorks />
+      <DriveReadyTeaser />
+      <LocalConnection />
+      <RealTrust />
       <Faq />
       <FinalCta />
     </>
