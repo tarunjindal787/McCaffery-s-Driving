@@ -48,4 +48,9 @@ export const images = {
     alt: "A quiet country road in South Australia under a warm golden sunset sky",
     credit: "Neon Wang",
   },
+  lessonInProgress: {
+    src: unsplash("photo-1553782097-130fef5d3e27", 1600),
+    alt: "Two people inside a car during a daytime drive, seen from behind the driver and passenger seats",
+    credit: "Orkun Azap",
+  },
 } as const;

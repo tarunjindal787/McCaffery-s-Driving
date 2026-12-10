@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Container from "@/components/Container";
 import Reveal from "@/components/Reveal";
 import { Button } from "@/components/Button";
-import FinalCta from "@/components/FinalCta";
 import ParallaxImage from "@/components/ParallaxImage";
 import { images } from "@/lib/images";
 
@@ -13,140 +12,181 @@ export const metadata: Metadata = {
 };
 
 const areas = [
-  {
-    id: "emu-plains",
-    name: "Emu Plains",
-    x: 90,
-    y: 210,
-    copy: "Home base — 27 Annett Street. Expect lessons to start and often finish close to here, with the quieter residential streets used early on before moving into busier Penrith roads.",
-    image: images.gumTreeDirtRoad,
-  },
-  {
-    id: "penrith",
-    name: "Penrith",
-    x: 230,
-    y: 120,
-    copy: "The busiest part of the service area — multi-lane roads, roundabouts and the CBD grid make it a solid testing ground once the basics are solid.",
-    image: images.treeLinedRoad,
-  },
-  {
-    id: "lower-mountains",
-    name: "Lower Mountains",
-    x: 330,
-    y: 50,
-    copy: "Hillier roads and tighter bends for learners ready to build on flat-road confidence, including the kind of elevation changes a licence test can include.",
-    image: images.blueMountainsLookout,
-  },
+  { id: "emu-plains", name: "Emu Plains" },
+  { id: "penrith", name: "Penrith" },
+  { id: "lower-mountains", name: "Lower Mountains" },
 ];
 
 export default function ServiceAreasPage() {
   return (
     <>
-      <section className="bg-navy-deep pt-20 pb-16 md:pt-28">
-        <Container>
+      {/* Hero — full-bleed landscape photo */}
+      <section className="relative h-[52vh] md:h-[64vh] overflow-hidden">
+        <ParallaxImage
+          src={images.countryRoadSunset.src}
+          alt={images.countryRoadSunset.alt}
+          className="absolute inset-0 h-full w-full"
+          priority
+          strength={24}
+        />
+        <div
+          className="absolute inset-0"
+          style={{ background: "linear-gradient(180deg, rgba(48,54,48,0.45) 0%, rgba(48,54,48,0.6) 100%)" }}
+        />
+        <Container className="relative flex h-full flex-col justify-end pb-12">
           <Reveal>
-            <h1 className="font-display font-extrabold text-[clamp(2.25rem,6vw,4.5rem)] leading-[0.98] text-paper max-w-2xl">
-              We teach where you actually drive.
+            <h1 className="font-warm-display font-bold text-[clamp(1.9rem,4.4vw,3.25rem)] leading-[1.1] text-cream max-w-xl">
+              Your neighbourhood. Your roads. Your driving journey.
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-paper/65">
-              Three areas, one consistent teaching approach. Jump to yours
-              below.
+            <p className="mt-5 max-w-lg text-base md:text-lg leading-relaxed text-cream/80">
+              Learn with a local driving school familiar with the roads
+              around Emu Plains, Penrith and the Lower Mountains.
             </p>
-          </Reveal>
-
-          <Reveal delay={0.1} className="mt-14">
-            <svg viewBox="0 0 460 260" className="w-full max-w-xl h-auto">
-              <path
-                d="M90 210 C 150 180, 180 150, 230 120 S 300 70, 330 50"
-                fill="none"
-                stroke="rgba(250,250,248,0.2)"
-                strokeWidth="2"
-                strokeDasharray="2 10"
-                strokeLinecap="round"
-              />
-              {areas.map((a, i) => (
-                <g key={a.id}>
-                  <circle
-                    cx={a.x}
-                    cy={a.y}
-                    r={i === 0 ? 10 : 6}
-                    fill={i === 0 ? "#c6ff3d" : "#fafaf8"}
-                  />
-                  {i === 0 ? (
-                    <circle
-                      cx={a.x}
-                      cy={a.y}
-                      r={17}
-                      fill="none"
-                      stroke="#c6ff3d"
-                      strokeWidth="1.5"
-                      opacity={0.5}
-                    />
-                  ) : null}
-                  <a href={`#${a.id}`}>
-                    <text
-                      x={a.x}
-                      y={a.y - 18}
-                      textAnchor="middle"
-                      fontSize="15"
-                      fontWeight={700}
-                      className="font-display"
-                      fill="#fafaf8"
-                    >
-                      {a.name}
-                    </text>
-                  </a>
-                </g>
+            <div className="mt-6 flex flex-wrap gap-3">
+              {areas.map((a) => (
+                <a
+                  key={a.id}
+                  href={`#${a.id}`}
+                  className="rounded-full border border-cream/40 px-4 py-2 font-warm-display text-sm font-semibold text-cream hover:bg-cream hover:text-charcoal transition-colors"
+                >
+                  {a.name}
+                </a>
               ))}
-            </svg>
+            </div>
           </Reveal>
         </Container>
       </section>
 
-      {areas.map((a, i) => (
-        <section
-          key={a.id}
-          id={a.id}
-          className={i % 2 === 0 ? "bg-paper" : "bg-navy-deep"}
-        >
-          <Container className="py-20">
-            <div
-              className={`grid gap-10 lg:grid-cols-2 lg:items-center ${
-                i % 2 === 1 ? "lg:[&>*:first-child]:order-2" : ""
-              }`}
-            >
-              <Reveal>
-                <h2
-                  className={`font-display font-bold text-3xl md:text-4xl ${i % 2 === 0 ? "text-navy" : "text-paper"}`}
-                >
-                  {a.name}
-                </h2>
-                <p
-                  className={`mt-5 text-base leading-relaxed ${i % 2 === 0 ? "text-navy/65" : "text-paper/65"}`}
-                >
-                  {a.copy}
-                </p>
-                <div className="mt-7">
-                  <Button href="/book-a-lesson" variant={i % 2 === 0 ? "ghost-dark" : "primary"}>
-                    Book a lesson in {a.name}
-                  </Button>
-                </div>
-              </Reveal>
-              <Reveal delay={0.08} className="h-64 md:h-80 rounded-3xl overflow-hidden">
-                <ParallaxImage
-                  src={a.image.src}
-                  alt={a.image.alt}
-                  className="h-full w-full"
-                  strength={30}
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                />
-              </Reveal>
+      {/* Emu Plains — full-bleed, text overlay */}
+      <section id="emu-plains" className="relative h-[60vh] md:h-[70vh] overflow-hidden">
+        <ParallaxImage
+          src={images.gumTreeDirtRoad.src}
+          alt={images.gumTreeDirtRoad.alt}
+          className="absolute inset-0 h-full w-full"
+          strength={24}
+        />
+        <div
+          className="absolute inset-0"
+          style={{ background: "linear-gradient(0deg, rgba(48,54,48,0.6) 0%, rgba(48,54,48,0.05) 55%, transparent 80%)" }}
+        />
+        <Container className="relative flex h-full flex-col justify-end pb-14">
+          <Reveal>
+            <p className="font-warm-display text-sm font-semibold text-sunshine">Home base</p>
+            <h2 className="mt-2 font-warm-display font-bold text-3xl md:text-4xl text-cream max-w-md">
+              Emu Plains
+            </h2>
+            <p className="mt-4 max-w-md text-base leading-relaxed text-cream/80">
+              We&rsquo;re based right here on Annett Street, so lessons
+              often start and finish close to home on familiar, quieter
+              streets.
+            </p>
+            <div className="mt-6">
+              <Button href="/contact" variant="warm-outline-on-photo">
+                Enquire about Emu Plains lessons
+              </Button>
             </div>
-          </Container>
-        </section>
-      ))}
+          </Reveal>
+        </Container>
+      </section>
 
-      <FinalCta />
+      {/* Penrith — split row */}
+      <section id="penrith" className="bg-cream">
+        <Container className="py-20 md:py-24">
+          <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+            <Reveal>
+              <h2 className="font-warm-display font-bold text-3xl md:text-4xl text-charcoal">Penrith</h2>
+              <p className="mt-5 max-w-md text-base leading-relaxed text-charcoal/65">
+                Busier roads, multi-lane stretches and roundabouts once
+                you&rsquo;re ready to build beyond the basics.
+              </p>
+              <div className="mt-7">
+                <Button href="/contact" variant="warm-primary">
+                  Enquire about Penrith lessons
+                </Button>
+              </div>
+            </Reveal>
+            <Reveal delay={0.08} className="relative h-64 md:h-80 rounded-[2rem] overflow-hidden">
+              <ParallaxImage
+                src={images.treeLinedRoad.src}
+                alt={images.treeLinedRoad.alt}
+                className="h-full w-full"
+                strength={20}
+                sizes="(min-width: 1024px) 50vw, 100vw"
+              />
+            </Reveal>
+          </div>
+        </Container>
+      </section>
+
+      {/* Lower Mountains — tall portrait panel */}
+      <section id="lower-mountains" className="bg-cream-soft">
+        <Container className="py-20 md:py-24">
+          <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
+            <Reveal className="relative h-72 md:h-[32rem] rounded-[2rem] overflow-hidden">
+              <ParallaxImage
+                src={images.blueMountainsLookout.src}
+                alt={images.blueMountainsLookout.alt}
+                className="h-full w-full"
+                strength={26}
+                sizes="(min-width: 1024px) 40vw, 100vw"
+              />
+            </Reveal>
+            <Reveal delay={0.08}>
+              <h2 className="font-warm-display font-bold text-3xl md:text-4xl text-charcoal">Lower Mountains</h2>
+              <p className="mt-5 max-w-md text-base leading-relaxed text-charcoal/65">
+                Hillier roads and tighter bends for learners ready to build
+                on flat-road confidence, including the kind of elevation
+                changes a licence test can include.
+              </p>
+              <div className="mt-7">
+                <Button href="/contact" variant="warm-outline">
+                  Enquire about Lower Mountains lessons
+                </Button>
+              </div>
+            </Reveal>
+          </div>
+        </Container>
+      </section>
+
+      {/* Local learning collage */}
+      <section className="bg-cream">
+        <Container className="py-20 md:py-24">
+          <Reveal className="mb-12 max-w-xl">
+            <h2 className="font-warm-display font-bold text-3xl md:text-4xl leading-[1.1] text-charcoal">
+              Get comfortable on the roads around you.
+            </h2>
+          </Reveal>
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+            {[images.forestDrivePOV, images.handsOnWheel, images.joyfulDrive, images.countryRoadSunset].map(
+              (img, i) => (
+                <Reveal
+                  key={img.alt}
+                  delay={i * 0.05}
+                  className={`relative h-40 md:h-56 rounded-2xl overflow-hidden ${i === 1 || i === 2 ? "md:mt-8" : ""}`}
+                >
+                  <ParallaxImage src={img.src} alt={img.alt} className="h-full w-full" strength={12} sizes="25vw" />
+                </Reveal>
+              ),
+            )}
+          </div>
+        </Container>
+      </section>
+
+      {/* Final CTA */}
+      <section className="bg-cream-soft">
+        <Container className="py-20 md:py-24 text-center">
+          <Reveal>
+            <h2 className="font-warm-display font-bold text-3xl md:text-4xl text-charcoal max-w-xl mx-auto">
+              Looking for lessons in your area?
+            </h2>
+            <div className="mt-8">
+              <Button href="/contact" variant="warm-primary">
+                Contact Us
+              </Button>
+            </div>
+          </Reveal>
+        </Container>
+      </section>
     </>
   );
 }
