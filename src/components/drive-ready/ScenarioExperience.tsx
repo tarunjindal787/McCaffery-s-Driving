@@ -1,109 +1,119 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
-import { useScroll } from "motion/react";
-import { scenarios } from "@/lib/driveReadyScenarios";
-import { STATION_COUNT } from "./sceneConstants";
+import { useState, type ReactNode } from "react";
+import { motion, AnimatePresence } from "motion/react";
 import { Button } from "@/components/Button";
+import { scenarios, type ScenarioId } from "@/lib/driveReadyScenarios";
 
-const DriveReadyScene = dynamic(() => import("@/components/three/DriveReadyScene"), {
-  ssr: false,
-});
+const tints: Record<ScenarioId, string> = {
+  roundabout: "bg-sky/50",
+  intersection: "bg-sunshine/50",
+  "lane-change": "bg-green/25",
+  "parallel-parking": "bg-sky/50",
+  "road-signs": "bg-sunshine/50",
+};
+
+const icons: Record<ScenarioId, ReactNode> = {
+  roundabout: (
+    <svg viewBox="0 0 48 48" className="h-8 w-8" fill="none">
+      <circle cx="24" cy="24" r="14" stroke="currentColor" strokeWidth="2.5" />
+      <path d="M24 10 A14 14 0 0 1 36 17" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M34 13 L36 17 L31 18" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  ),
+  intersection: (
+    <svg viewBox="0 0 48 48" className="h-8 w-8" fill="none">
+      <path d="M24 4 V44 M4 24 H44" stroke="currentColor" strokeWidth="2.5" />
+      <circle cx="24" cy="24" r="4" fill="currentColor" />
+    </svg>
+  ),
+  "lane-change": (
+    <svg viewBox="0 0 48 48" className="h-8 w-8" fill="none">
+      <path d="M14 6 V42 M34 6 V42" stroke="currentColor" strokeWidth="2.5" strokeDasharray="5 5" />
+      <path d="M14 30 L30 16" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M24 16 H30 V22" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  ),
+  "parallel-parking": (
+    <svg viewBox="0 0 48 48" className="h-8 w-8" fill="none">
+      <rect x="6" y="18" width="10" height="14" rx="2" stroke="currentColor" strokeWidth="2.5" />
+      <rect x="32" y="18" width="10" height="14" rx="2" stroke="currentColor" strokeWidth="2.5" />
+      <rect x="16" y="14" width="16" height="10" rx="2" fill="currentColor" opacity="0.3" stroke="currentColor" strokeWidth="2.5" />
+    </svg>
+  ),
+  "road-signs": (
+    <svg viewBox="0 0 48 48" className="h-8 w-8" fill="none">
+      <path d="M24 6 L42 38 H6 Z" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />
+      <path d="M24 20 V28 M24 32 V32.5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+    </svg>
+  ),
+};
 
 export default function ScenarioExperience() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const progressRef = useRef(0);
-  const revealRef = useRef<Record<number, number>>({});
   const [activeIndex, setActiveIndex] = useState(0);
   const [revealed, setRevealed] = useState<Record<number, boolean>>({});
-  const [reducedMotion, setReducedMotion] = useState(
-    () =>
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
-
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end end"],
-  });
-
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const handler = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
-    mq.addEventListener("change", handler);
-    return () => mq.removeEventListener("change", handler);
-  }, []);
-
-  useEffect(() => {
-    const unsub = scrollYProgress.on("change", (v) => {
-      progressRef.current = v;
-      const idx = Math.min(STATION_COUNT - 1, Math.max(0, Math.floor(v * STATION_COUNT)));
-      setActiveIndex((prev) => (prev === idx ? prev : idx));
-    });
-    return () => unsub();
-  }, [scrollYProgress]);
-
-  useEffect(() => {
-    revealRef.current = Object.fromEntries(
-      scenarios.map((_, i) => [i, revealed[i] ? 1 : 0])
-    );
-  }, [revealed]);
-
   const active = scenarios[activeIndex];
 
   return (
-    <div
-      ref={containerRef}
-      style={{ height: `${STATION_COUNT * 100}vh` }}
-      className="relative"
-    >
-      <div className="sticky top-0 h-screen w-full overflow-hidden bg-navy-deep">
-        {!reducedMotion ? (
-          <DriveReadyScene progressRef={progressRef} revealRef={revealRef} />
-        ) : (
-          <div className="flex h-full items-center justify-center px-6 text-center">
-            <p className="max-w-md text-paper/60">
-              This 3D scenario walkthrough is paused because your device
-              prefers reduced motion. Scroll on for the confidence check and
-              lesson pathway.
-            </p>
-          </div>
-        )}
-
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col gap-5 bg-gradient-to-t from-navy-deep via-navy-deep/90 to-transparent px-6 pb-10 pt-24 md:px-10">
-          <div className="pointer-events-auto mx-auto w-full max-w-2xl">
-            <div className="flex gap-2 mb-5">
-              {scenarios.map((s, i) => (
-                <span
-                  key={s.id}
-                  className={`h-1 flex-1 rounded-full transition-colors ${i === activeIndex ? "bg-lime" : "bg-paper/15"}`}
-                />
-              ))}
-            </div>
-            <p className="font-display font-bold text-2xl md:text-3xl text-paper">
-              {active.title}
-            </p>
-            <p className="mt-2 text-sm md:text-base leading-relaxed text-paper/70 max-w-xl">
-              {revealed[activeIndex] ? active.revealText : active.caption}
-            </p>
-            <div className="mt-5 flex flex-wrap items-center gap-3">
-              <Button
-                variant="secondary"
-                onClick={() =>
-                  setRevealed((r) => ({ ...r, [activeIndex]: !r[activeIndex] }))
-                }
-                className="px-5 py-2.5 text-xs"
-              >
-                {revealed[activeIndex] ? "Hide the highlight" : active.revealLabel}
-              </Button>
-              <span className="text-xs text-paper/40">
-                Scroll to continue &darr;
+    <div>
+      {/* Tab selector */}
+      <div className="flex flex-wrap gap-3">
+        {scenarios.map((s, i) => {
+          const selected = i === activeIndex;
+          return (
+            <button
+              key={s.id}
+              type="button"
+              onClick={() => setActiveIndex(i)}
+              className={`inline-flex items-center gap-2 rounded-full px-4 py-2.5 font-warm-display text-sm font-semibold transition-colors ${
+                selected
+                  ? "bg-green text-cream"
+                  : "bg-cream-soft text-charcoal/70 hover:bg-sky/30"
+              }`}
+              aria-pressed={selected}
+            >
+              <span className={selected ? "text-cream" : "text-charcoal/50"}>
+                {icons[s.id]}
               </span>
+              {s.title}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Active scenario panel */}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={active.id}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -10 }}
+          transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-8 rounded-[2rem] bg-cream p-8 md:p-10 shadow-[0_18px_50px_-24px_rgba(48,54,48,0.2)]"
+        >
+          <div className="flex items-start gap-5">
+            <div className={`flex h-16 w-16 flex-none items-center justify-center rounded-2xl text-charcoal ${tints[active.id]}`}>
+              {icons[active.id]}
+            </div>
+            <div>
+              <h3 className="font-warm-display font-bold text-2xl text-charcoal">{active.title}</h3>
+              <p className="mt-2 max-w-xl text-sm md:text-base leading-relaxed text-charcoal/65">
+                {revealed[activeIndex] ? active.revealText : active.caption}
+              </p>
             </div>
           </div>
-        </div>
-      </div>
+
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <Button
+              variant="warm-outline"
+              onClick={() => setRevealed((r) => ({ ...r, [activeIndex]: !r[activeIndex] }))}
+              className="px-5 py-2.5 text-[0.8rem]"
+            >
+              {revealed[activeIndex] ? "Hide the highlight" : active.revealLabel}
+            </Button>
+          </div>
+        </motion.div>
+      </AnimatePresence>
     </div>
   );
 }

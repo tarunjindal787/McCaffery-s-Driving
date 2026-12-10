@@ -1,6 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
+import { ArrowLeft, Check } from "lucide-react";
 import { Button } from "@/components/Button";
 import { lessonServices } from "@/lib/business";
 
@@ -128,6 +130,12 @@ export default function ConfidenceQuiz() {
     }
   }
 
+  function goBack() {
+    if (step === 0) return;
+    setAnswers((a) => a.slice(0, -1));
+    setStep((s) => s - 1);
+  }
+
   function restart() {
     setStep(0);
     setAnswers([]);
@@ -139,59 +147,72 @@ export default function ConfidenceQuiz() {
     const matchedLessons = lessonServices.filter((l) => result.lessons.includes(l.slug));
 
     return (
-      <div className="rounded-3xl border border-line-on-dark bg-navy-raised p-8 md:p-12">
-        <p className="text-xs uppercase tracking-[0.2em] text-metal">
-          Your informal confidence check
+      <div className="rounded-[2rem] bg-cream p-8 md:p-12 shadow-[0_18px_50px_-24px_rgba(48,54,48,0.25)]">
+        <p className="font-warm-display text-sm font-semibold text-green-deep">
+          Your next step
         </p>
-        <h3 className="mt-3 font-display font-extrabold text-3xl md:text-4xl text-paper">
-          {result.level}
+        <h3 className="mt-2 font-warm-display font-bold text-2xl md:text-3xl text-charcoal max-w-lg">
+          Your next step towards confident driving.
         </h3>
 
-        <div className="mt-6 h-2 w-full overflow-hidden rounded-full bg-paper/10">
+        <div className="mt-6 inline-flex items-center gap-2 rounded-full bg-sunshine/40 px-4 py-1.5">
+          <span className="font-warm-display text-sm font-semibold text-charcoal">{result.level}</span>
+        </div>
+
+        <div className="mt-6 h-2.5 w-full overflow-hidden rounded-full bg-charcoal/10">
           <div
-            className="h-full rounded-full bg-lime transition-all duration-700"
+            className="h-full rounded-full bg-green transition-all duration-700"
             style={{ width: `${pct}%` }}
           />
         </div>
 
-        <p className="mt-6 max-w-xl text-base leading-relaxed text-paper/70">
+        <p className="mt-6 max-w-xl text-base leading-relaxed text-charcoal/70">
           {result.blurb}
+        </p>
+        <p className="mt-3 max-w-xl text-sm leading-relaxed text-charcoal/55">
+          Keep going — confidence grows with experience, not perfection.
         </p>
 
         <div className="mt-8 grid gap-8 md:grid-cols-2">
           <div>
-            <p className="font-display font-semibold text-sm uppercase tracking-wide text-lime-deep mb-3">
+            <p className="font-warm-display font-semibold text-sm text-charcoal mb-3">
               Areas to focus on
             </p>
-            <ul className="space-y-2 text-sm text-paper/75">
+            <ul className="space-y-2 text-sm text-charcoal/70">
               {result.focusAreas.map((a) => (
-                <li key={a}>{a}</li>
+                <li key={a} className="flex gap-2">
+                  <Check size={15} strokeWidth={2.5} className="mt-0.5 flex-none text-green" />
+                  {a}
+                </li>
               ))}
             </ul>
           </div>
           <div>
-            <p className="font-display font-semibold text-sm uppercase tracking-wide text-lime-deep mb-3">
+            <p className="font-warm-display font-semibold text-sm text-charcoal mb-3">
               Suggested lessons
             </p>
-            <ul className="space-y-2 text-sm text-paper/75">
+            <ul className="space-y-2 text-sm text-charcoal/70">
               {matchedLessons.map((l) => (
-                <li key={l.slug}>{l.name}</li>
+                <li key={l.slug} className="flex gap-2">
+                  <Check size={15} strokeWidth={2.5} className="mt-0.5 flex-none text-green" />
+                  {l.name}
+                </li>
               ))}
             </ul>
           </div>
         </div>
 
-        <p className="mt-8 text-xs text-metal">
+        <p className="mt-8 text-xs text-charcoal/45">
           This is an informal self-check, not a certified driving assessment
           — your instructor will confirm the right plan at your first
           lesson.
         </p>
 
         <div className="mt-6 flex flex-wrap gap-3">
-          <Button href="/book-a-lesson" variant="primary">
+          <Button href="/book-a-lesson" variant="warm-primary">
             Book a Driving Lesson
           </Button>
-          <Button variant="secondary" onClick={restart}>
+          <Button variant="warm-outline" onClick={restart}>
             Retake the check
           </Button>
         </div>
@@ -202,32 +223,58 @@ export default function ConfidenceQuiz() {
   const q = questions[step];
 
   return (
-    <div className="rounded-3xl border border-line-on-dark bg-navy-raised p-8 md:p-12">
+    <div className="rounded-[2rem] bg-cream p-8 md:p-12 shadow-[0_18px_50px_-24px_rgba(48,54,48,0.25)]">
       <div className="flex gap-2 mb-8">
         {questions.map((_, i) => (
           <span
             key={i}
-            className={`h-1 flex-1 rounded-full ${i <= step ? "bg-lime" : "bg-paper/15"}`}
+            className={`h-1.5 flex-1 rounded-full transition-colors ${i <= step ? "bg-green" : "bg-charcoal/10"}`}
           />
         ))}
       </div>
-      <p className="text-xs uppercase tracking-[0.2em] text-metal mb-4">
-        Question {step + 1} of {questions.length}
-      </p>
-      <h3 className="font-display font-bold text-2xl md:text-3xl text-paper max-w-lg">
-        {q.prompt}
-      </h3>
-      <div className="mt-8 grid gap-3 sm:grid-cols-2">
-        {q.options.map((opt) => (
-          <button
-            key={opt.label}
-            onClick={() => choose(opt.score)}
-            className="rounded-2xl border border-line-on-dark px-5 py-4 text-left text-sm font-medium text-paper/85 transition-colors hover:border-lime hover:text-lime"
-          >
-            {opt.label}
-          </button>
-        ))}
-      </div>
+
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={step}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -10 }}
+          transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <p className="font-warm-display text-sm font-semibold text-charcoal/45 mb-3">
+            Question {step + 1} of {questions.length} &middot; take your time
+          </p>
+          <h3 className="font-warm-display font-bold text-2xl md:text-3xl text-charcoal max-w-lg">
+            {q.prompt}
+          </h3>
+          <p className="mt-2 text-sm text-charcoal/50">
+            There&rsquo;s no pressure to get everything right.
+          </p>
+
+          <div className="mt-7 grid gap-3 sm:grid-cols-2">
+            {q.options.map((opt) => (
+              <button
+                key={opt.label}
+                onClick={() => choose(opt.score)}
+                className="rounded-2xl border border-line-on-cream bg-cream-soft px-5 py-4 text-left text-sm font-medium text-charcoal/80 transition-colors hover:border-green hover:bg-green/10 hover:text-charcoal"
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+        </motion.div>
+      </AnimatePresence>
+
+      {step > 0 ? (
+        <button
+          type="button"
+          onClick={goBack}
+          className="mt-7 inline-flex items-center gap-1.5 font-warm-display text-sm font-semibold text-charcoal/55 hover:text-green transition-colors"
+        >
+          <ArrowLeft size={15} strokeWidth={2.25} />
+          Back
+        </button>
+      ) : null}
     </div>
   );
 }
