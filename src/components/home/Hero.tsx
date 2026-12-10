@@ -36,10 +36,10 @@ export default function Hero() {
           frame, margin, or rounded cutout. */}
       <div className="absolute inset-y-0 right-0 hidden lg:block lg:w-[52%]">
         <ParallaxImage
-          src={images.joyfulDrive.src}
-          alt={images.joyfulDrive.alt}
+          src={images.licenceDay.src}
+          alt={images.licenceDay.alt}
           className="h-full w-full"
-          objectPosition="50% 25%"
+          objectPosition="60% 32%"
           priority
           strength={20}
           sizes="52vw"
@@ -55,10 +55,10 @@ export default function Hero() {
           so it spans the true viewport width with no outer margin. */}
       <div className="relative h-[50vh] sm:h-[54vh] w-full lg:hidden">
         <ParallaxImage
-          src={images.joyfulDrive.src}
-          alt={images.joyfulDrive.alt}
+          src={images.licenceDay.src}
+          alt={images.licenceDay.alt}
           className="h-full w-full"
-          objectPosition="50% 25%"
+          objectPosition="60% 32%"
           priority
           strength={16}
           sizes="100vw"

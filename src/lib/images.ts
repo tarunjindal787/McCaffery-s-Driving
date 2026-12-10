@@ -8,6 +8,14 @@ function unsplash(id: string, w: number) {
 }
 
 export const images = {
+  // Supplied directly by the business for the homepage hero — not sourced
+  // from Unsplash like the rest of this file, served as a local asset from
+  // public/images/ instead of the remote Unsplash CDN.
+  licenceDay: {
+    src: "/images/licence-day.webp",
+    alt: "A smiling new driver leaning out of her car window, holding up her driving licence",
+    credit: "Supplied by the business",
+  },
   blueMountainsLookout: {
     src: unsplash("photo-1668250264823-110a6c9a17d6", 1600),
     alt: "The Three Sisters rock formation at Katoomba in the Blue Mountains, NSW",
