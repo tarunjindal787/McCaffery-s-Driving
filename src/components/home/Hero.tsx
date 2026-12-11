@@ -1,10 +1,9 @@
 import { CheckCircle2 } from "lucide-react";
 import Container from "@/components/Container";
 import { Button } from "@/components/Button";
-import ParallaxImage from "@/components/ParallaxImage";
 import AnimatedHeadline from "@/components/AnimatedHeadline";
+import HeroCarousel from "./HeroCarousel";
 import QuickStartPicker from "./QuickStartPicker";
-import { images } from "@/lib/images";
 
 function HeroNote({ className = "" }: { className?: string }) {
   return (
@@ -35,35 +34,19 @@ export default function Hero() {
           Container), so it reaches the real viewport edge with no inset
           frame, margin, or rounded cutout. */}
       <div className="absolute inset-y-0 right-0 hidden lg:block lg:w-[52%]">
-        <ParallaxImage
-          src={images.licenceDay.src}
-          alt={images.licenceDay.alt}
-          className="h-full w-full"
-          objectPosition="60% 32%"
-          priority
-          strength={20}
-          sizes="52vw"
-        />
+        <HeroCarousel className="h-full w-full" sizes="52vw" />
         <div
           className="pointer-events-none absolute inset-y-0 left-0 w-28 bg-gradient-to-r from-cream to-transparent"
           aria-hidden="true"
         />
-        <HeroNote className="absolute bottom-10 left-8" />
+        <HeroNote className="absolute top-6 left-8" />
       </div>
 
       {/* Full-bleed top image band — mobile/tablet. Sits outside Container
           so it spans the true viewport width with no outer margin. */}
       <div className="relative h-[50vh] sm:h-[54vh] w-full lg:hidden">
-        <ParallaxImage
-          src={images.licenceDay.src}
-          alt={images.licenceDay.alt}
-          className="h-full w-full"
-          objectPosition="60% 32%"
-          priority
-          strength={16}
-          sizes="100vw"
-        />
-        <HeroNote className="absolute bottom-6 left-5 right-5 md:left-8 md:right-auto" />
+        <HeroCarousel className="h-full w-full" sizes="100vw" />
+        <HeroNote className="absolute top-5 left-5 md:left-8" />
       </div>
 
       <Container className="relative lg:flex lg:min-h-[86vh] lg:items-center">
